@@ -1,0 +1,15 @@
+{
+  "base_currency": "USD",
+  "max_upload_bytes": 15728640,
+  "confidence_review_threshold": 0.85,
+  "manual_baseline_minutes": 6,
+  "approval_threshold": 10000.0,
+  "tolerances": {
+    "po_overage_review_percent": 2.0,
+    "po_overage_major_percent": 5.0,
+    "po_unit_price_review_percent": 2.0,
+    "arithmetic_rounding_amount": 0.02,
+    "possible_duplicate_date_days": 1
+  },
+  "required_fields": ["vendor", "invoice_number", "invoice_date", "po_number", "currency", "subtotal", "tax", "total", "bank_last4"]
+}

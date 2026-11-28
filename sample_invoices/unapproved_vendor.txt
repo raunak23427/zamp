@@ -1,0 +1,30 @@
+INVOICE
+Vendor: Unverified Services
+Vendor Address: 209 Example Industrial Road, Phoenix, AZ 85004
+Vendor Tax ID: 86-9015220
+Accounts Payable Contact: ar@unverified.example
+Invoice Number: UV-501
+Invoice Date: 2026-11-24
+Due Date: 2026-12-24
+Payment Terms: NET 30
+PO Number: PO-1007
+Currency: USD
+Bill To: Zamp Labs, Inc.
+Bill To Address: 180 Market Street, Floor 8, San Francisco, CA 94105
+Service Address: 2400 Harbor Way, Oakland, CA 94607
+Service Period: 2026-11-01 through 2026-11-15
+Remit To: Unverified Services, PO Box 1120, Phoenix, AZ 85001
+Buyer Contact: Colin Price, colin.price@zamp.example
+Order Reference: Emergency facilities callout, cost center FAC-120
+Line Item: UV-CALL-01 | After-hours facilities dispatch | 1 | 175.00 | 175.00
+Line Item: UV-LAB-02 | Technician labor, two hours | 2 | 50.00 | 100.00
+Line Item: UV-PART-07 | Replacement door hardware | 1 | 25.00 | 25.00
+Subtotal: 300.00
+Tax Rate: 8.25%
+Tax: 24.75
+Shipping: 0.00
+Other Charges: 0.00
+Total: 324.75
+Bank Account Ending: 0007
+Payment Method: ACH requested
+Provide the approved vendor ID with remittance correspondence.

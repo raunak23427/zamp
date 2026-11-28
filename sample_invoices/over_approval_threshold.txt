@@ -1,0 +1,29 @@
+INVOICE
+Vendor: Northstar Office Supply
+Vendor Address: 1200 Example Drive, Suite 240, Austin, TX 78701
+Vendor Tax ID: 74-1892040
+Accounts Payable Contact: ap@northstar.example
+Invoice Number: NS-240
+Invoice Date: 2026-11-24
+Due Date: 2026-12-24
+Payment Terms: NET 30
+PO Number: PO-1001
+Currency: USD
+Bill To: Zamp Labs, Inc.
+Bill To Address: 180 Market Street, Floor 8, San Francisco, CA 94105
+Ship To: Zamp Labs Receiving
+Ship To Address: 2400 Harbor Way, Oakland, CA 94607
+Remit To: Northstar Office Supply, PO Box 88104, Austin, TX 78708
+Buyer Contact: Maya Chen, maya.chen@zamp.example
+Order Reference: Office refresh, cost center OPS-410
+Line Item: NS-ANNUAL-01 | Annual office supply contract | 1 | 10000.00 | 10000.00
+Subtotal: 10000.00
+Tax Rate: 8.25%
+Tax: 825.00
+Shipping: 0.00
+Other Charges: 0.00
+Total: 10825.00
+Bank Account Ending: 1842
+Payment Method: ACH on approved vendor record
+Please include invoice number NS-204 with remittance advice.
+Large invoice exceeds the standard approval authority threshold.

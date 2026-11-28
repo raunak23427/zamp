@@ -1,0 +1,238 @@
+[
+  {
+    "case_id": "H001",
+    "file": "H001_standard.pdf",
+    "layout": "standard",
+    "expected_decision": "approve",
+    "note": "Ordinary text PDF using conventional invoice labels.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "HLD-001",
+      "invoice_date": "2026-11-10",
+      "due_date": "2026-12-10",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "shipping": "0.00",
+      "other_charges": "0.00",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Premium copy paper, 10-ream carton",
+          "quantity": 8,
+          "unit_price": 82.5,
+          "amount": 660.0
+        },
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Retractable blue pens, box of 24",
+          "quantity": 4,
+          "unit_price": 18.0,
+          "amount": 72.0
+        },
+        {
+          "item_code": "NS-NBK-01",
+          "description": "A4 ruled notebooks, pack of 5",
+          "quantity": 10,
+          "unit_price": 12.8,
+          "amount": 128.0
+        },
+        {
+          "item_code": "NS-INK-04",
+          "description": "Black laser toner cartridge",
+          "quantity": 2,
+          "unit_price": 60.0,
+          "amount": 120.0
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "H011",
+    "file": "H011_multi_page.pdf",
+    "layout": "multi_page",
+    "expected_decision": "approve",
+    "note": "Two-page invoice with header and line totals separated across pages.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "HLD-011",
+      "invoice_date": "2026-11-19",
+      "due_date": "2026-12-19",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "305.25",
+      "tax": "25.18",
+      "shipping": "0.00",
+      "other_charges": "0.00",
+      "total": "330.43",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper cartons",
+          "quantity": 3,
+          "unit_price": 82.5,
+          "amount": 247.5
+        },
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pen boxes",
+          "quantity": 3,
+          "unit_price": 19.25,
+          "amount": 57.75
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "H021",
+    "file": "H021_alt_labels.pdf",
+    "layout": "alt_labels",
+    "expected_decision": "approve",
+    "note": "Compact supplier layout with alternate field names and a different table structure.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "HLD-021",
+      "invoice_date": "2026-11-11",
+      "due_date": "2026-12-11",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "121.00",
+      "tax": "9.98",
+      "shipping": "0.00",
+      "other_charges": "0.00",
+      "total": "130.98",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper cartons",
+          "quantity": 1,
+          "unit_price": 82.5,
+          "amount": 82.5
+        },
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pen boxes",
+          "quantity": 2,
+          "unit_price": 19.25,
+          "amount": 38.5
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "H031",
+    "file": "H031_scan.pdf",
+    "layout": "scan",
+    "expected_decision": "approve",
+    "note": "Image-only rotated or blurred scan; no selectable text layer.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "HLD-031",
+      "invoice_date": "2026-11-21",
+      "due_date": "2026-12-21",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "184.25",
+      "tax": "15.20",
+      "shipping": "0.00",
+      "other_charges": "0.00",
+      "total": "199.45",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper cartons",
+          "quantity": 2,
+          "unit_price": 82.5,
+          "amount": 165.0
+        },
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pen boxes",
+          "quantity": 1,
+          "unit_price": 19.25,
+          "amount": 19.25
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "H042",
+    "file": "H042_localized.pdf",
+    "layout": "localized",
+    "expected_decision": "approve",
+    "note": "Localized date and decimal separators challenge normalization.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "HLD-042",
+      "invoice_date": "2026-11-14",
+      "due_date": "2026-12-14",
+      "po_number": "PO-1002",
+      "currency": "USD",
+      "subtotal": "322.50",
+      "tax": "26.61",
+      "shipping": "0.00",
+      "other_charges": "0.00",
+      "total": "349.11",
+      "bank_last4": "7301",
+      "line_items": [
+        {
+          "item_code": "BO-SEAT-01",
+          "description": "Platform user seats",
+          "quantity": 1,
+          "unit_price": 165.0,
+          "amount": 165.0
+        },
+        {
+          "item_code": "BO-STOR-10",
+          "description": "Secure storage allocation",
+          "quantity": 1,
+          "unit_price": 157.5,
+          "amount": 157.5
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "H049",
+    "file": "H049_standard.pdf",
+    "layout": "standard",
+    "expected_decision": "review",
+    "note": "Displayed total is $17.50 higher than subtotal plus tax.",
+    "truth": {
+      "vendor": "Metro Paper Co",
+      "invoice_number": "HLD-049",
+      "invoice_date": "2026-11-21",
+      "due_date": "2026-12-21",
+      "po_number": "PO-1004",
+      "currency": "USD",
+      "subtotal": "133.00",
+      "tax": "10.97",
+      "shipping": "0.00",
+      "other_charges": "0.00",
+      "total": "161.47",
+      "bank_last4": "1158",
+      "line_items": [
+        {
+          "item_code": "MP-LBL-04",
+          "description": "Thermal label cartons",
+          "quantity": 2,
+          "unit_price": 48.0,
+          "amount": 96.0
+        },
+        {
+          "item_code": "MP-FLD-02",
+          "description": "Document folder cartons",
+          "quantity": 1,
+          "unit_price": 37.0,
+          "amount": 37.0
+        }
+      ]
+    }
+  }
+]

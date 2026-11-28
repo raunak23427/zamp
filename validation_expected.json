@@ -1,0 +1,508 @@
+[
+  {
+    "file": "V01.pdf",
+    "decision": "approve",
+    "expected_class": "clean",
+    "note": "Supported paper invoice.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-001",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "178.61",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2,
+          "unit_price": "82.50",
+          "amount": "165.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V02.pdf",
+    "decision": "approve",
+    "expected_class": "clean",
+    "note": "Alternate labels and pipe table.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-002",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "38.97",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pens box",
+          "quantity": 2,
+          "unit_price": "18.00",
+          "amount": "36.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V03.pdf",
+    "decision": "approve",
+    "expected_class": "clean",
+    "note": "Whitespace aligned item table.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-003",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "41.57",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-NBK-01",
+          "description": "Ruled notebooks pack",
+          "quantity": 3,
+          "unit_price": "12.80",
+          "amount": "38.40"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V04.pdf",
+    "decision": "approve",
+    "expected_class": "clean",
+    "note": "Two-page invoice with item detail on page two.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-004",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "64.95",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-INK-04",
+          "description": "Black toner cartridge",
+          "quantity": 1,
+          "unit_price": "60.00",
+          "amount": "60.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V05.pdf",
+    "decision": "approve",
+    "expected_class": "clean",
+    "note": "Supported training subscription; service period supplied.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "VAL-005",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "total": "389.70",
+      "bank_last4": "7301",
+      "line_items": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 3,
+          "unit_price": "120.00",
+          "amount": "360.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V06.pdf",
+    "decision": "approve",
+    "expected_class": "clean",
+    "note": "Pipe table on software PO.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "VAL-006",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "total": "129.90",
+      "bank_last4": "7301",
+      "line_items": [
+        {
+          "item_code": "BO-LAB-01",
+          "description": "Lab access seats",
+          "quantity": 4,
+          "unit_price": "30.00",
+          "amount": "120.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V07.pdf",
+    "decision": "approve",
+    "expected_class": "clean",
+    "note": "Alternate labels on second vendor.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "VAL-007",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "total": "259.80",
+      "bank_last4": "7301",
+      "line_items": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 2,
+          "unit_price": "120.00",
+          "amount": "240.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V08.pdf",
+    "decision": "approve",
+    "expected_class": "clean",
+    "note": "Clean invoice with comma-decimal amount formatting.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-008",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V09.pdf",
+    "decision": "reject",
+    "expected_class": "duplicate",
+    "note": "Exact duplicate of V01.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-001",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "178.61",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2,
+          "unit_price": "82.50",
+          "amount": "165.00"
+        }
+      ]
+    },
+    "prior_case_ids": [
+      "V01"
+    ]
+  },
+  {
+    "file": "V10.pdf",
+    "decision": "review",
+    "expected_class": "duplicate",
+    "note": "Near-duplicate identifier and amount; conservative review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-001-A",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "178.61",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2,
+          "unit_price": "82.50",
+          "amount": "165.00"
+        }
+      ]
+    },
+    "prior_case_ids": [
+      "V01"
+    ]
+  },
+  {
+    "file": "V11.pdf",
+    "decision": "review",
+    "expected_class": "missing_field",
+    "note": "Total omitted.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-011",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": null,
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V12.pdf",
+    "decision": "review",
+    "expected_class": "missing_field",
+    "note": "Bank suffix omitted.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-012",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "89.31",
+      "bank_last4": null,
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V13.pdf",
+    "decision": "review",
+    "expected_class": "lookalike_vendor",
+    "note": "Lookalike supplier spelling requires verification.",
+    "truth": {
+      "vendor": "Northstar Office SuppIy",
+      "invoice_number": "VAL-013",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V14.pdf",
+    "decision": "review",
+    "expected_class": "price_mismatch",
+    "note": "Unit price exceeds PO price tolerance.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-014",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "20.57",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pens box",
+          "quantity": 1,
+          "unit_price": "19.00",
+          "amount": "19.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V15.pdf",
+    "decision": "review",
+    "expected_class": "quantity_mismatch",
+    "note": "Invoice quantity exceeds received quantity.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-015",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "803.76",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 9,
+          "unit_price": "82.50",
+          "amount": "742.50"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V16.pdf",
+    "decision": "review",
+    "expected_class": "receipt_problem",
+    "note": "Item is not yet received on the PO.",
+    "truth": {
+      "vendor": "Metro Paper Co",
+      "invoice_number": "VAL-016",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1004",
+      "currency": "USD",
+      "total": "51.96",
+      "bank_last4": "1158",
+      "line_items": [
+        {
+          "item_code": "MP-LBL-04",
+          "description": "Thermal labels case",
+          "quantity": 1,
+          "unit_price": "48.00",
+          "amount": "48.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V17.pdf",
+    "decision": "approve",
+    "expected_class": "split_first",
+    "note": "First installment is within the PO budget.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "VAL-017",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "total": "1039.20",
+      "bank_last4": "7301",
+      "line_items": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 8,
+          "unit_price": "120.00",
+          "amount": "960.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V18.pdf",
+    "decision": "review",
+    "expected_class": "split_overrun",
+    "note": "Second installment exceeds the balance after V17.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "VAL-018",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "total": "779.40",
+      "bank_last4": "7301",
+      "line_items": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 6,
+          "unit_price": "120.00",
+          "amount": "720.00"
+        }
+      ]
+    },
+    "prior_case_ids": [
+      "V17"
+    ]
+  },
+  {
+    "file": "V19.pdf",
+    "decision": "review",
+    "expected_class": "unmatched_code",
+    "note": "Invoice item code is not on the referenced PO.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-019",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "27.06",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-UNKNOWN-99",
+          "description": "Unscheduled product",
+          "quantity": 1,
+          "unit_price": "25.00",
+          "amount": "25.00"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  },
+  {
+    "file": "V20.pdf",
+    "decision": "review",
+    "expected_class": "image_scan",
+    "note": "Image-only document; expected Review in this environment because Tesseract is absent.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "VAL-020",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_items": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ]
+    },
+    "prior_case_ids": []
+  }
+]

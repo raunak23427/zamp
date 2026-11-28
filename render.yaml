@@ -1,0 +1,18 @@
+services:
+  - type: web
+    runtime: python
+    name: ap-copilot
+    buildCommand: pip install -r requirements.txt && python generate_scenarios.py && python make_sample_pdfs.py && python make_scanned_samples.py
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: AP_DB_PATH
+        value: /var/data/ap_copilot.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+    disk:
+      name: ap-copilot-data
+      mountPath: /var/data
+      sizeGB: 1

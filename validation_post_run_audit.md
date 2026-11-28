@@ -1,0 +1,7 @@
+# Post-run audit: validation PDF construction defect
+
+The first evaluation report and its labels are preserved unchanged. A visual inspection after the run found a defect in `generate_validation_set.py`: its PyMuPDF coordinates placed the invoice text block near the bottom of the page and in reverse visual reading order. For example, `V01.pdf` visibly starts with the bank/totals near the bottom and ends with `INVOICE`; the PO line appears below the order-reference line. This is an unrealistic, systematically repeated layout, not the intended varied invoice population.
+
+As a result, the reported PO accuracy of 1/20 is **not a representative estimate of performance on normally ordered invoice pages**. It is a measurement of this flawed fixture set and must not be generalized. The broad PO pattern also has a real defect: when `Order Reference` text precedes `PO Number`, `extract_invoice` selects the order reference as the PO. That can be reproduced from plain text, so the fixture artifact exposed an actual parser weakness even though it inflated the observed failure rate.
+
+No rule or label was changed after seeing the result. Keep the original PDFs, labels, and `validation_report.json` for audit. Mark this set used and invalid for broad accuracy claims. Fix the PDF generator and the PO-vs-order-reference distinction using development fixtures, then make a **new**, separately labeled validation set before measuring again. Do not overwrite or silently repair this set.

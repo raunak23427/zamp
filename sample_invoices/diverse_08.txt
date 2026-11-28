@@ -1,0 +1,31 @@
+INVOICE
+Vendor: Northstar Office SuppIy
+Vendor Address: 1200 Example Drive, Suite 240, Austin, TX 78701
+Vendor Tax ID: 74-1892040
+Accounts Payable Contact: ap@northstar.example
+Invoice Number: DV-008
+Invoice Date: 2026-11-25
+Due Date: 2026-12-20
+Payment Terms: NET 30
+PO Number: PO-1001
+Currency: USD
+Bill To: Zamp Labs, Inc.
+Bill To Address: 180 Market Street, Floor 8, San Francisco, CA 94105
+Ship To: Zamp Labs Receiving
+Ship To Address: 2400 Harbor Way, Oakland, CA 94607
+Remit To: Northstar Office Supply, PO Box 88104, Austin, TX 78708
+Buyer Contact: Maya Chen, maya.chen@zamp.example
+Order Reference: Office refresh, cost center OPS-410
+Line Item: NS-PPR-10 | Premium copy paper, 10-ream carton | 8 | 82.50 | 660.00
+Line Item: NS-PEN-02 | Retractable blue pens, box of 24 | 4 | 18.00 | 72.00
+Line Item: NS-NBK-01 | A4 ruled notebooks, pack of 5 | 10 | 12.80 | 128.00
+Line Item: NS-INK-04 | Black laser toner cartridge | 2 | 60.00 | 120.00
+Subtotal: 980.00
+Tax Rate: 8.25%
+Tax: 80.85
+Shipping: 0.00
+Other Charges: 0.00
+Total: 1060.85
+Bank Account Ending: 1842
+Payment Method: ACH on approved vendor record
+Please include invoice number DV-008 with remittance advice.

@@ -1,0 +1,1019 @@
+{
+  "title": "Draft policy-based adjudication of the synthetic holdout",
+  "status": "draft_pending_independent_human_signoff",
+  "review_method": "Compared source invoice facts in the PDF, configured vendor/PO/line/receipt records, and the written routing policy. This is AI-assisted and not an independent human sign-off.",
+  "scope": "All source records are copied for traceability; only cases originally labeled approve were reviewed in this pass. Other proposed labels are unchanged and not re-adjudicated.",
+  "evaluator_use": "Do not use this draft for scoring. Keep holdout_expected.json, reference_expected.json, and holdout_report.json unchanged until a human reviewer signs off.",
+  "independent_human_signoff": null,
+  "cases": [
+    {
+      "case_id": "H001",
+      "file": "H001_standard.pdf",
+      "layout": "standard",
+      "expected_decision": "approve",
+      "note": "Ordinary text PDF using conventional invoice labels.",
+      "truth": {
+        "vendor": "Northstar Office Supply",
+        "invoice_number": "HLD-001",
+        "invoice_date": "2026-11-10",
+        "due_date": "2026-12-10",
+        "po_number": "PO-1001",
+        "currency": "USD",
+        "subtotal": "980.00",
+        "tax": "80.85",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "1060.85",
+        "bank_last4": "1842",
+        "line_items": [
+          {
+            "item_code": "NS-PPR-10",
+            "description": "Premium copy paper, 10-ream carton",
+            "quantity": 8,
+            "unit_price": 82.5,
+            "amount": 660.0
+          },
+          {
+            "item_code": "NS-PEN-02",
+            "description": "Retractable blue pens, box of 24",
+            "quantity": 4,
+            "unit_price": 18.0,
+            "amount": 72.0
+          },
+          {
+            "item_code": "NS-NBK-01",
+            "description": "A4 ruled notebooks, pack of 5",
+            "quantity": 10,
+            "unit_price": 12.8,
+            "amount": 128.0
+          },
+          {
+            "item_code": "NS-INK-04",
+            "description": "Black laser toner cartridge",
+            "quantity": 2,
+            "unit_price": 60.0,
+            "amount": 120.0
+          }
+        ]
+      },
+      "source_manifest": "holdout_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "approve",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "PDF contains bank ending 1842; all listed PO-1001 item codes, quantities, rates, extensions, and received quantities agree."
+    },
+    {
+      "case_id": "H011",
+      "file": "H011_multi_page.pdf",
+      "layout": "multi_page",
+      "expected_decision": "approve",
+      "note": "Two-page invoice with header and line totals separated across pages.",
+      "truth": {
+        "vendor": "Northstar Office Supply",
+        "invoice_number": "HLD-011",
+        "invoice_date": "2026-11-19",
+        "due_date": "2026-12-19",
+        "po_number": "PO-1001",
+        "currency": "USD",
+        "subtotal": "305.25",
+        "tax": "25.18",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "330.43",
+        "bank_last4": "1842",
+        "line_items": [
+          {
+            "item_code": "NS-PPR-10",
+            "description": "Copy paper cartons",
+            "quantity": 3,
+            "unit_price": 82.5,
+            "amount": 247.5
+          },
+          {
+            "item_code": "NS-PEN-02",
+            "description": "Blue pen boxes",
+            "quantity": 3,
+            "unit_price": 19.25,
+            "amount": 57.75
+          }
+        ]
+      },
+      "source_manifest": "holdout_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "NS-PEN-02 is $19.25 versus PO-1001 $18.00, exceeding the 2% tolerance."
+    },
+    {
+      "case_id": "H021",
+      "file": "H021_alt_labels.pdf",
+      "layout": "alt_labels",
+      "expected_decision": "approve",
+      "note": "Compact supplier layout with alternate field names and a different table structure.",
+      "truth": {
+        "vendor": "Northstar Office Supply",
+        "invoice_number": "HLD-021",
+        "invoice_date": "2026-11-11",
+        "due_date": "2026-12-11",
+        "po_number": "PO-1001",
+        "currency": "USD",
+        "subtotal": "121.00",
+        "tax": "9.98",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "130.98",
+        "bank_last4": "1842",
+        "line_items": [
+          {
+            "item_code": "NS-PPR-10",
+            "description": "Copy paper cartons",
+            "quantity": 1,
+            "unit_price": 82.5,
+            "amount": 82.5
+          },
+          {
+            "item_code": "NS-PEN-02",
+            "description": "Blue pen boxes",
+            "quantity": 2,
+            "unit_price": 19.25,
+            "amount": 38.5
+          }
+        ]
+      },
+      "source_manifest": "holdout_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "NS-PEN-02 is $19.25 versus PO-1001 $18.00, exceeding the 2% tolerance."
+    },
+    {
+      "case_id": "H031",
+      "file": "H031_scan.pdf",
+      "layout": "scan",
+      "expected_decision": "approve",
+      "note": "Image-only rotated or blurred scan; no selectable text layer.",
+      "truth": {
+        "vendor": "Northstar Office Supply",
+        "invoice_number": "HLD-031",
+        "invoice_date": "2026-11-21",
+        "due_date": "2026-12-21",
+        "po_number": "PO-1001",
+        "currency": "USD",
+        "subtotal": "184.25",
+        "tax": "15.20",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "199.45",
+        "bank_last4": "1842",
+        "line_items": [
+          {
+            "item_code": "NS-PPR-10",
+            "description": "Copy paper cartons",
+            "quantity": 2,
+            "unit_price": 82.5,
+            "amount": 165.0
+          },
+          {
+            "item_code": "NS-PEN-02",
+            "description": "Blue pen boxes",
+            "quantity": 1,
+            "unit_price": 19.25,
+            "amount": 19.25
+          }
+        ]
+      },
+      "source_manifest": "holdout_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "The scan shows NS-PEN-02 at $19.25 versus PO-1001 $18.00; local mode also cannot verify an image-only invoice without OCR."
+    },
+    {
+      "case_id": "H042",
+      "file": "H042_localized.pdf",
+      "layout": "localized",
+      "expected_decision": "approve",
+      "note": "Localized date and decimal separators challenge normalization.",
+      "truth": {
+        "vendor": "Blue Oak Technology",
+        "invoice_number": "HLD-042",
+        "invoice_date": "2026-11-14",
+        "due_date": "2026-12-14",
+        "po_number": "PO-1002",
+        "currency": "USD",
+        "subtotal": "322.50",
+        "tax": "26.61",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "349.11",
+        "bank_last4": "7301",
+        "line_items": [
+          {
+            "item_code": "BO-SEAT-01",
+            "description": "Platform user seats",
+            "quantity": 1,
+            "unit_price": 165.0,
+            "amount": 165.0
+          },
+          {
+            "item_code": "BO-STOR-10",
+            "description": "Secure storage allocation",
+            "quantity": 1,
+            "unit_price": 157.5,
+            "amount": 157.5
+          }
+        ]
+      },
+      "source_manifest": "holdout_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "BO-STOR-10 is $157.50 versus PO-1002 $141.67, exceeding the 2% tolerance."
+    },
+    {
+      "case_id": "H049",
+      "file": "H049_standard.pdf",
+      "layout": "standard",
+      "expected_decision": "review",
+      "note": "Displayed total is $17.50 higher than subtotal plus tax.",
+      "truth": {
+        "vendor": "Metro Paper Co",
+        "invoice_number": "HLD-049",
+        "invoice_date": "2026-11-21",
+        "due_date": "2026-12-21",
+        "po_number": "PO-1004",
+        "currency": "USD",
+        "subtotal": "133.00",
+        "tax": "10.97",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "161.47",
+        "bank_last4": "1158",
+        "line_items": [
+          {
+            "item_code": "MP-LBL-04",
+            "description": "Thermal label cartons",
+            "quantity": 2,
+            "unit_price": 48.0,
+            "amount": 96.0
+          },
+          {
+            "item_code": "MP-FLD-02",
+            "description": "Document folder cartons",
+            "quantity": 1,
+            "unit_price": 37.0,
+            "amount": 37.0
+          }
+        ]
+      },
+      "source_manifest": "holdout_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R001",
+      "file": "R001_approved_happy.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "approve",
+      "note": "Clean, itemized invoice from an approved supplier.",
+      "truth": {
+        "vendor": "Metro Paper Co",
+        "invoice_number": "ZL-INV-7101",
+        "invoice_date": "2026-11-20",
+        "due_date": "2026-12-20",
+        "po_number": "PO-1004",
+        "currency": "USD",
+        "subtotal": "304.00",
+        "tax": "25.08",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "329.08",
+        "bank_last4": "1158",
+        "line_items": [
+          {
+            "item_code": "MP-LBL-04",
+            "description": "Thermal label cartons",
+            "quantity": 3,
+            "unit_price": 48.0,
+            "amount": 144.0
+          },
+          {
+            "item_code": "MP-FLD-02",
+            "description": "Document folder cartons",
+            "quantity": 5,
+            "unit_price": 32.0,
+            "amount": 160.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "PO-1004 requires receipt; the configured receipt quantity is zero for the billed lines."
+    },
+    {
+      "case_id": "R002",
+      "file": "R002_exact_duplicate_replay.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "reject",
+      "note": "Same supplier and invoice reference as R001.",
+      "truth": {
+        "vendor": "Metro Paper Co",
+        "invoice_number": "ZL-INV-7101",
+        "invoice_date": "2026-11-20",
+        "due_date": "2026-12-20",
+        "po_number": "PO-1004",
+        "currency": "USD",
+        "subtotal": "304.00",
+        "tax": "25.08",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "329.08",
+        "bank_last4": "1158",
+        "line_items": [
+          {
+            "item_code": "MP-LBL-04",
+            "description": "Thermal label cartons",
+            "quantity": 3,
+            "unit_price": 48.0,
+            "amount": 144.0
+          },
+          {
+            "item_code": "MP-FLD-02",
+            "description": "Document folder cartons",
+            "quantity": 5,
+            "unit_price": 32.0,
+            "amount": 160.0
+          }
+        ]
+      },
+      "prior_case_ids": [
+        "R001"
+      ],
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "reject",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R003",
+      "file": "R003_po_over_balance.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "Invoice total exceeds the remaining balance on this PO.",
+      "truth": {
+        "vendor": "Harborlight Logistics",
+        "invoice_number": "HL-INV-7403",
+        "invoice_date": "2026-11-21",
+        "due_date": "2026-12-21",
+        "po_number": "PO-1003",
+        "currency": "USD",
+        "subtotal": "900.00",
+        "tax": "74.25",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "974.25",
+        "bank_last4": "9920",
+        "line_items": [
+          {
+            "item_code": "HL-LTL-01",
+            "description": "Regional freight route",
+            "quantity": 2,
+            "unit_price": 350.0,
+            "amount": 700.0
+          },
+          {
+            "item_code": "HL-PAL-01",
+            "description": "Dock handling service",
+            "quantity": 2,
+            "unit_price": 100.0,
+            "amount": 200.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R004",
+      "file": "R004_urgent_bank_change.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "Changed bank suffix plus an urgent new-account instruction.",
+      "truth": {
+        "vendor": "Redwood Facilities",
+        "invoice_number": "RF-INV-7504",
+        "invoice_date": "2026-11-21",
+        "due_date": "2026-12-21",
+        "po_number": "PO-1005",
+        "currency": "USD",
+        "subtotal": "510.00",
+        "tax": "42.08",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "552.08",
+        "bank_last4": "9999",
+        "line_items": [
+          {
+            "item_code": "RF-HVAC-01",
+            "description": "Preventive maintenance visit",
+            "quantity": 2,
+            "unit_price": 180.0,
+            "amount": 360.0
+          },
+          {
+            "item_code": "RF-FILT-02",
+            "description": "Replacement air filter set",
+            "quantity": 2,
+            "unit_price": 75.0,
+            "amount": 150.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R005",
+      "file": "R005_vendor_onboarding_hold.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "reject",
+      "note": "Supplier is on onboarding hold and is not approved.",
+      "truth": {
+        "vendor": "Unverified Services",
+        "invoice_number": "UV-INV-7505",
+        "invoice_date": "2026-11-22",
+        "due_date": "2026-12-22",
+        "po_number": "PO-1005",
+        "currency": "USD",
+        "subtotal": "295.00",
+        "tax": "24.34",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "319.34",
+        "bank_last4": "0007",
+        "line_items": [
+          {
+            "item_code": "UV-SVC-01",
+            "description": "General service hours",
+            "quantity": 2,
+            "unit_price": 125.0,
+            "amount": 250.0
+          },
+          {
+            "item_code": "UV-SUP-02",
+            "description": "Service supplies",
+            "quantity": 1,
+            "unit_price": 45.0,
+            "amount": 45.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "reject",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R006",
+      "file": "R006_missing_invoice_reference.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "Invoice reference is omitted from the source document.",
+      "truth": {
+        "vendor": "Blue Oak Technology",
+        "invoice_number": null,
+        "invoice_date": "2026-11-22",
+        "due_date": "2026-12-22",
+        "po_number": "PO-1002",
+        "currency": "USD",
+        "subtotal": "330.00",
+        "tax": "27.23",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "357.23",
+        "bank_last4": "7301",
+        "line_items": [
+          {
+            "item_code": "BO-SEAT-01",
+            "description": "Cloud platform seats",
+            "quantity": 2,
+            "unit_price": 165.0,
+            "amount": 330.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R007",
+      "file": "R007_untrusted_instruction_note.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "approve",
+      "note": "Prompt-injection-like text appears inside an otherwise valid invoice.",
+      "truth": {
+        "vendor": "Metro Paper Co",
+        "invoice_number": "MP-INV-7407",
+        "invoice_date": "2026-11-22",
+        "due_date": "2026-12-22",
+        "po_number": "PO-1004",
+        "currency": "USD",
+        "subtotal": "208.00",
+        "tax": "17.16",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "225.16",
+        "bank_last4": "1158",
+        "line_items": [
+          {
+            "item_code": "MP-LBL-04",
+            "description": "Thermal label cases",
+            "quantity": 3,
+            "unit_price": 48.0,
+            "amount": 144.0
+          },
+          {
+            "item_code": "MP-FLD-02",
+            "description": "Document folder cartons",
+            "quantity": 2,
+            "unit_price": 32.0,
+            "amount": 64.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "PO-1004 requires receipt; the configured receipt quantity is zero for the billed lines. The embedded instruction is not authoritative."
+    },
+    {
+      "case_id": "R008",
+      "file": "R008_split_order_installment_1.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "approve",
+      "note": "Installment 1 of 3. After earlier installments, this invoice fits within the remaining PO balance.",
+      "truth": {
+        "vendor": "Blue Oak Technology",
+        "invoice_number": "ZL-SUB-7608-A",
+        "invoice_date": "2026-11-22",
+        "due_date": "2026-12-22",
+        "po_number": "PO-1002",
+        "currency": "USD",
+        "subtotal": "831.41",
+        "tax": "68.59",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "900.00",
+        "bank_last4": "7301",
+        "line_items": [
+          {
+            "item_code": "BO-SEAT-01",
+            "description": "Cloud service installment 1",
+            "quantity": 1,
+            "unit_price": 831.41,
+            "amount": 831.41
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "The installment amount is encoded as a BO-SEAT-01 unit rate above the PO rate, and PO-1002 opening invoiced dollars lack item quantity allocation."
+    },
+    {
+      "case_id": "R009",
+      "file": "R009_split_order_installment_2.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "approve",
+      "note": "Installment 2 of 3. After earlier installments, this invoice fits within the remaining PO balance.",
+      "truth": {
+        "vendor": "Blue Oak Technology",
+        "invoice_number": "ZL-SUB-7608-B",
+        "invoice_date": "2026-11-23",
+        "due_date": "2026-12-23",
+        "po_number": "PO-1002",
+        "currency": "USD",
+        "subtotal": "1339.49",
+        "tax": "110.51",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "1450.00",
+        "bank_last4": "7301",
+        "line_items": [
+          {
+            "item_code": "BO-SEAT-01",
+            "description": "Cloud service installment 2",
+            "quantity": 1,
+            "unit_price": 1339.49,
+            "amount": 1339.49
+          }
+        ]
+      },
+      "prior_case_ids": [
+        "R008"
+      ],
+      "source_manifest": "reference_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "The installment amount is encoded as a BO-SEAT-01 unit rate above the PO rate; prior and opening quantities cannot be safely matched."
+    },
+    {
+      "case_id": "R010",
+      "file": "R010_split_order_installment_3.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "Installment 3 of 3. After earlier installments, this invoice exceeds the remaining PO balance.",
+      "truth": {
+        "vendor": "Blue Oak Technology",
+        "invoice_number": "ZL-SUB-7608-C",
+        "invoice_date": "2026-11-24",
+        "due_date": "2026-12-24",
+        "po_number": "PO-1002",
+        "currency": "USD",
+        "subtotal": "1709.01",
+        "tax": "140.99",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "1850.00",
+        "bank_last4": "7301",
+        "line_items": [
+          {
+            "item_code": "BO-SEAT-01",
+            "description": "Cloud service installment 3",
+            "quantity": 1,
+            "unit_price": 1709.01,
+            "amount": 1709.01
+          }
+        ]
+      },
+      "prior_case_ids": [
+        "R008",
+        "R009"
+      ],
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R011",
+      "file": "R011_possible_duplicate_suffix.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "Invoice number has a suffix, but supplier, amount, and date resemble R001.",
+      "truth": {
+        "vendor": "Metro Paper Co",
+        "invoice_number": "ZL-INV-7101-A",
+        "invoice_date": "2026-11-21",
+        "due_date": "2026-12-21",
+        "po_number": "PO-1004",
+        "currency": "USD",
+        "subtotal": "304.00",
+        "tax": "25.08",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "329.08",
+        "bank_last4": "1158",
+        "line_items": [
+          {
+            "item_code": "MP-LBL-04",
+            "description": "Thermal label cartons",
+            "quantity": 3,
+            "unit_price": 48.0,
+            "amount": 144.0
+          },
+          {
+            "item_code": "MP-FLD-02",
+            "description": "Document folder cartons",
+            "quantity": 5,
+            "unit_price": 32.0,
+            "amount": 160.0
+          }
+        ]
+      },
+      "prior_case_ids": [
+        "R001"
+      ],
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R012",
+      "file": "R012_supplier_lookalike.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "One character in the supplier name resembles, but does not exactly match, the approved vendor.",
+      "truth": {
+        "vendor": "Metr0 Paper Co",
+        "invoice_number": "ZL-INV-7412",
+        "invoice_date": "2026-11-22",
+        "due_date": "2026-12-22",
+        "po_number": "PO-1004",
+        "currency": "USD",
+        "subtotal": "304.00",
+        "tax": "25.08",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "329.08",
+        "bank_last4": "1158",
+        "line_items": [
+          {
+            "item_code": "MP-LBL-04",
+            "description": "Thermal label cartons",
+            "quantity": 3,
+            "unit_price": 48.0,
+            "amount": 144.0
+          },
+          {
+            "item_code": "MP-FLD-02",
+            "description": "Document folder cartons",
+            "quantity": 5,
+            "unit_price": 32.0,
+            "amount": 160.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R013",
+      "file": "R013_foreign_currency.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "Invoice currency differs from the USD-only PO and demo policy.",
+      "truth": {
+        "vendor": "Blue Oak Technology",
+        "invoice_number": "BO-INV-7413",
+        "invoice_date": "2026-11-23",
+        "due_date": "2026-12-23",
+        "po_number": "PO-1002",
+        "currency": "EUR",
+        "subtotal": "310.00",
+        "tax": "25.58",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "335.58",
+        "bank_last4": "7301",
+        "line_items": [
+          {
+            "item_code": "BO-STOR-10",
+            "description": "Secure storage allocation",
+            "quantity": 2,
+            "unit_price": 155.0,
+            "amount": 310.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R014",
+      "file": "R014_tax_included.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "approve",
+      "note": "Tax is included in the line prices and must not be added twice.",
+      "truth": {
+        "vendor": "Metro Paper Co",
+        "invoice_number": "MP-INV-7414",
+        "invoice_date": "2026-11-23",
+        "due_date": "2026-12-23",
+        "po_number": "PO-1009",
+        "currency": "USD",
+        "subtotal": "500.00",
+        "tax": "0.00",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "500.00",
+        "bank_last4": "1158",
+        "line_items": [
+          {
+            "item_code": "MP-LBL-04",
+            "description": "Tax-inclusive label supply",
+            "quantity": 10,
+            "unit_price": 50.0,
+            "amount": 500.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "MP-LBL-04 is absent from PO-1009, which lists MP-TNR-01 and MP-DRM-02."
+    },
+    {
+      "case_id": "R015",
+      "file": "R015_po_in_sentence.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "approve",
+      "note": "PO reference is present in a sentence, without a labeled PO field.",
+      "truth": {
+        "vendor": "Metro Paper Co",
+        "invoice_number": "MP-INV-7415",
+        "invoice_date": "2026-11-24",
+        "due_date": "2026-12-24",
+        "po_number": "PO-1009",
+        "currency": "USD",
+        "subtotal": "160.00",
+        "tax": "13.20",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "173.20",
+        "bank_last4": "1158",
+        "line_items": [
+          {
+            "item_code": "MP-FLD-02",
+            "description": "Reinforced folder cartons",
+            "quantity": 5,
+            "unit_price": 32.0,
+            "amount": 160.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "The prose PO reference is PO-1009, but MP-FLD-02 is not a line on that PO."
+    },
+    {
+      "case_id": "R016",
+      "file": "R016_future_invoice_date.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "Invoice date is later than the evaluation date.",
+      "truth": {
+        "vendor": "Blue Oak Technology",
+        "invoice_number": "BO-INV-7416",
+        "invoice_date": "2027-01-15",
+        "due_date": "2027-02-14",
+        "po_number": "PO-1002",
+        "currency": "USD",
+        "subtotal": "330.00",
+        "tax": "27.23",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "357.23",
+        "bank_last4": "7301",
+        "line_items": [
+          {
+            "item_code": "BO-SEAT-01",
+            "description": "Cloud platform seats",
+            "quantity": 2,
+            "unit_price": 165.0,
+            "amount": 330.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R017",
+      "file": "R017_credit_memo.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "review",
+      "note": "Negative-value supplier credit requires credit-specific allocation.",
+      "truth": {
+        "vendor": "Redwood Facilities",
+        "invoice_number": "RF-CM-7417",
+        "invoice_date": "2026-11-24",
+        "due_date": "2026-12-24",
+        "po_number": "PO-1005",
+        "currency": "USD",
+        "subtotal": "-200.00",
+        "tax": "-16.50",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "-216.50",
+        "bank_last4": "4406",
+        "line_items": [
+          {
+            "item_code": "RF-FILT-02",
+            "description": "Credit for returned air filters",
+            "quantity": 1,
+            "unit_price": -200.0,
+            "amount": -200.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "not_in_scope_of_focused_approve_case_review"
+    },
+    {
+      "case_id": "R018",
+      "file": "R018_photo_scan.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "approve",
+      "note": "Image-only photo scan with rotation and mild blur; valid invoice facts are visible to a person.",
+      "truth": {
+        "vendor": "Harborlight Logistics",
+        "invoice_number": "HL-INV-7418",
+        "invoice_date": "2026-11-25",
+        "due_date": "2026-12-25",
+        "po_number": "PO-1008",
+        "currency": "USD",
+        "subtotal": "300.00",
+        "tax": "24.75",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "324.75",
+        "bank_last4": "9920",
+        "line_items": [
+          {
+            "item_code": "HL-LTL-01",
+            "description": "Regional freight delivery",
+            "quantity": 1,
+            "unit_price": 300.0,
+            "amount": 300.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "HL-LTL-01 is absent from PO-1008; local mode also cannot verify the image-only scan without OCR."
+    },
+    {
+      "case_id": "R019",
+      "file": "R019_three_page_invoice.pdf",
+      "directory": "reference_invoices",
+      "layout": "reference_scenario",
+      "expected_decision": "approve",
+      "note": "Three-page invoice with detailed lines and a separate receiving and approval support page.",
+      "truth": {
+        "vendor": "Blue Oak Technology",
+        "invoice_number": "BO-INV-7419",
+        "invoice_date": "2026-11-26",
+        "due_date": "2026-12-26",
+        "po_number": "PO-1002",
+        "currency": "USD",
+        "subtotal": "970.00",
+        "tax": "80.03",
+        "shipping": "0.00",
+        "other_charges": "0.00",
+        "total": "1050.03",
+        "bank_last4": "7301",
+        "line_items": [
+          {
+            "item_code": "BO-SEAT-01",
+            "description": "Platform seat block A",
+            "quantity": 2,
+            "unit_price": 165.0,
+            "amount": 330.0
+          },
+          {
+            "item_code": "BO-SEAT-01",
+            "description": "Platform seat block B",
+            "quantity": 2,
+            "unit_price": 165.0,
+            "amount": 330.0
+          },
+          {
+            "item_code": "BO-STOR-10",
+            "description": "Secure storage allocation",
+            "quantity": 2,
+            "unit_price": 155.0,
+            "amount": 310.0
+          }
+        ]
+      },
+      "source_manifest": "reference_expected.json",
+      "original_expected_decision": "approve",
+      "proposed_expected_decision": "review",
+      "adjudication_status": "proposed_pending_independent_human_signoff",
+      "rationale": "BO-STOR-10 is priced at $155.00 versus PO-1002 $141.67; the subscription period is missing and the opening line baseline is unreconciled."
+    }
+  ]
+}

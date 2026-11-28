@@ -1,0 +1,13 @@
+INVOICE
+Vendor: Blue Oak Technology
+Invoice Number: DV-003
+Invoice Date: 2026-11-25
+PO Number: PO-1007
+Currency: USD
+Service Period: 2026-11-01 through 2026-11-30
+Bank Account Ending: 7301
+ITEM DESCRIPTION QUANTITY UNIT PRICE EXTENSION
+BO-TRN-01 Secure cloud development course seats 2 120,00 240,00
+Subtotal: 240,00
+Tax: 19,80
+Total: 259,80

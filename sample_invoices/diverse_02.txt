@@ -1,0 +1,12 @@
+INVOICE
+Supplier Name: Northstar Office Supply
+Invoice ID: DV-002
+Date of Issue: 2026-11-25
+Purchase Order Ref: PO-1001
+Invoice Currency Code: USD
+Remittance Account Ending: 1842
+SKU | Description | Qty | Unit Price | Amount
+NS-PPR-10 | Copy paper carton | 1 | 82,50 | 82,50
+Net Amount: 82,50
+VAT: 6,81
+Total Payable: 89,31

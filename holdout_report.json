@@ -1,0 +1,2748 @@
+{
+  "purpose": "Synthetic holdout evaluation; do not tune extraction or rules against these cases.",
+  "extraction_mode": "local",
+  "environment": {
+    "python": "3.13.3",
+    "tesseract_available": false
+  },
+  "total_cases": 25,
+  "decision_correct": 12,
+  "decision_accuracy": 0.48,
+  "false_approvals": 0,
+  "false_approval_rate_on_nonapprove_cases": 0.0,
+  "false_approval_cases": [],
+  "field_correct": 285,
+  "field_total": 325,
+  "field_accuracy": 0.8769,
+  "line_item_count_correct": 21,
+  "line_item_count_total": 25,
+  "line_item_fields_correct": 180,
+  "line_item_fields_total": 215,
+  "line_item_field_accuracy": 0.8372,
+  "confusion_matrix": {
+    "approve": {
+      "approve": 0,
+      "review": 13,
+      "reject": 0,
+      "error": 0
+    },
+    "review": {
+      "approve": 0,
+      "review": 10,
+      "reject": 0,
+      "error": 0
+    },
+    "reject": {
+      "approve": 0,
+      "review": 0,
+      "reject": 2,
+      "error": 0
+    }
+  },
+  "by_layout": {
+    "alt_labels": {
+      "cases": 1,
+      "decisions_correct": 0,
+      "false_approvals": 0
+    },
+    "localized": {
+      "cases": 1,
+      "decisions_correct": 0,
+      "false_approvals": 0
+    },
+    "multi_page": {
+      "cases": 1,
+      "decisions_correct": 0,
+      "false_approvals": 0
+    },
+    "reference_scenario": {
+      "cases": 19,
+      "decisions_correct": 11,
+      "false_approvals": 0
+    },
+    "scan": {
+      "cases": 1,
+      "decisions_correct": 0,
+      "false_approvals": 0
+    },
+    "standard": {
+      "cases": 2,
+      "decisions_correct": 1,
+      "false_approvals": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "H001",
+      "file": "H001_standard.pdf",
+      "layout": "standard",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Ordinary text PDF using conventional invoice labels.",
+      "fields": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "HLD-001",
+          "actual": "HLD-001",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-10",
+          "actual": "2026-11-10",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-10",
+          "actual": "2026-12-10",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "PO-1001",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "980.00",
+          "actual": "980.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "80.85",
+          "actual": "80.85",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "1060.85",
+          "actual": "1060.85",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": null,
+          "correct": false
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Premium copy paper, 10-ream carton",
+              "quantity": 8,
+              "unit_price": 82.5,
+              "amount": 660.0
+            },
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Retractable blue pens, box of 24",
+              "quantity": 4,
+              "unit_price": 18.0,
+              "amount": 72.0
+            },
+            {
+              "item_code": "NS-NBK-01",
+              "description": "A4 ruled notebooks, pack of 5",
+              "quantity": 10,
+              "unit_price": 12.8,
+              "amount": 128.0
+            },
+            {
+              "item_code": "NS-INK-04",
+              "description": "Black laser toner cartridge",
+              "quantity": 2,
+              "unit_price": 60.0,
+              "amount": 120.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Premium copy paper, 10-ream carton",
+              "quantity": 8.0,
+              "unit_price": 82.5,
+              "amount": 660.0
+            },
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Retractable blue pens, box of 24",
+              "quantity": 4.0,
+              "unit_price": 18.0,
+              "amount": 72.0
+            },
+            {
+              "item_code": "NS-NBK-01",
+              "description": "A4 ruled notebooks, pack of 5",
+              "quantity": 10.0,
+              "unit_price": 12.8,
+              "amount": 128.0
+            },
+            {
+              "item_code": "NS-INK-04",
+              "description": "Black laser toner cartridge",
+              "quantity": 2.0,
+              "unit_price": 60.0,
+              "amount": 120.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Missing critical fields: bank_last4",
+        "Bank details are missing from the invoice; verify against the vendor master."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "H011",
+      "file": "H011_multi_page.pdf",
+      "layout": "multi_page",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Two-page invoice with header and line totals separated across pages.",
+      "fields": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "HLD-011",
+          "actual": "HLD-011",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-19",
+          "actual": "2026-11-19",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-19",
+          "actual": "2026-12-19",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "PO-1001",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "305.25",
+          "actual": "305.25",
+          "correct": true
+        },
+        "tax": {
+          "expected": "25.18",
+          "actual": "25.18",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "330.43",
+          "actual": "330.43",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": null,
+          "correct": false
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper cartons",
+              "quantity": 3,
+              "unit_price": 82.5,
+              "amount": 247.5
+            },
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Blue pen boxes",
+              "quantity": 3,
+              "unit_price": 19.25,
+              "amount": 57.75
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper cartons",
+              "quantity": 3.0,
+              "unit_price": 82.5,
+              "amount": 247.5
+            },
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Blue pen boxes",
+              "quantity": 3.0,
+              "unit_price": 19.25,
+              "amount": 57.75
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Missing critical fields: bank_last4",
+        "Bank details are missing from the invoice; verify against the vendor master.",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "H021",
+      "file": "H021_alt_labels.pdf",
+      "layout": "alt_labels",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Compact supplier layout with alternate field names and a different table structure.",
+      "fields": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "HLD-021",
+          "actual": null,
+          "correct": false
+        },
+        "invoice_date": {
+          "expected": "2026-11-11",
+          "actual": null,
+          "correct": false
+        },
+        "due_date": {
+          "expected": "2026-12-11",
+          "actual": "2026-12-11",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": null,
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": null,
+          "correct": false
+        },
+        "subtotal": {
+          "expected": "121.00",
+          "actual": "121.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "9.98",
+          "actual": "9.98",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "130.98",
+          "actual": "130.98",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": null,
+          "correct": false
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper cartons",
+              "quantity": 1,
+              "unit_price": 82.5,
+              "amount": 82.5
+            },
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Blue pen boxes",
+              "quantity": 2,
+              "unit_price": 19.25,
+              "amount": 38.5
+            }
+          ],
+          "actual": [],
+          "correct": false
+        }
+      },
+      "review_reasons": [
+        "Missing critical fields: invoice_number, invoice_date, po_number, currency, bank_last4",
+        "Bank details are missing from the invoice; verify against the vendor master.",
+        "Purchase order was not found.",
+        "No line item detail was extracted; verify the invoice breakdown."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "H031",
+      "file": "H031_scan.pdf",
+      "layout": "scan",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Image-only rotated or blurred scan; no selectable text layer.",
+      "fields": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": null,
+          "correct": false
+        },
+        "invoice_number": {
+          "expected": "HLD-031",
+          "actual": null,
+          "correct": false
+        },
+        "invoice_date": {
+          "expected": "2026-11-21",
+          "actual": null,
+          "correct": false
+        },
+        "due_date": {
+          "expected": "2026-12-21",
+          "actual": null,
+          "correct": false
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": null,
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": null,
+          "correct": false
+        },
+        "subtotal": {
+          "expected": "184.25",
+          "actual": null,
+          "correct": false
+        },
+        "tax": {
+          "expected": "15.20",
+          "actual": null,
+          "correct": false
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": null,
+          "correct": false
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": null,
+          "correct": false
+        },
+        "total": {
+          "expected": "199.45",
+          "actual": null,
+          "correct": false
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": null,
+          "correct": false
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper cartons",
+              "quantity": 2,
+              "unit_price": 82.5,
+              "amount": 165.0
+            },
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Blue pen boxes",
+              "quantity": 1,
+              "unit_price": 19.25,
+              "amount": 19.25
+            }
+          ],
+          "actual": [],
+          "correct": false
+        }
+      },
+      "review_reasons": [
+        "This PDF is scanned, but Tesseract OCR is not installed. Install Tesseract or choose Claude extraction.",
+        "Missing critical fields: vendor, invoice_number, invoice_date, po_number, currency, subtotal, tax, total, bank_last4",
+        "Vendor was not found in the vendor master.",
+        "Purchase order was not found.",
+        "No line item detail was extracted; verify the invoice breakdown.",
+        "Cannot verify subtotal + tax = total because a value is missing."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "H042",
+      "file": "H042_localized.pdf",
+      "layout": "localized",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Localized date and decimal separators challenge normalization.",
+      "fields": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "HLD-042",
+          "actual": "HLD-042",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-14",
+          "actual": "2026-11-14",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-14",
+          "actual": "2026-12-14",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1002",
+          "actual": "PO-1002",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "322.50",
+          "actual": "322.50",
+          "correct": true
+        },
+        "tax": {
+          "expected": "26.61",
+          "actual": "26.61",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": null,
+          "correct": false
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": null,
+          "correct": false
+        },
+        "total": {
+          "expected": "349.11",
+          "actual": "349.11",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": null,
+          "correct": false
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Platform user seats",
+              "quantity": 1,
+              "unit_price": 165.0,
+              "amount": 165.0
+            },
+            {
+              "item_code": "BO-STOR-10",
+              "description": "Secure storage allocation",
+              "quantity": 1,
+              "unit_price": 157.5,
+              "amount": 157.5
+            }
+          ],
+          "actual": [],
+          "correct": false
+        }
+      },
+      "review_reasons": [
+        "Missing critical fields: bank_last4",
+        "Bank details are missing from the invoice; verify against the vendor master.",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison.",
+        "No line item detail was extracted; verify the invoice breakdown."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "H049",
+      "file": "H049_standard.pdf",
+      "layout": "standard",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Displayed total is $17.50 higher than subtotal plus tax.",
+      "fields": {
+        "vendor": {
+          "expected": "Metro Paper Co",
+          "actual": "Metro Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "HLD-049",
+          "actual": "HLD-049",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-21",
+          "actual": "2026-11-21",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-21",
+          "actual": "2026-12-21",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1004",
+          "actual": "PO-1004",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "133.00",
+          "actual": "133.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "10.97",
+          "actual": "10.97",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "161.47",
+          "actual": "161.47",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": null,
+          "correct": false
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 2,
+              "unit_price": 48.0,
+              "amount": 96.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 1,
+              "unit_price": 37.0,
+              "amount": 37.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 2.0,
+              "unit_price": 48.0,
+              "amount": 96.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 1.0,
+              "unit_price": 37.0,
+              "amount": 37.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Missing critical fields: bank_last4; Low-confidence critical fields: subtotal, tax, total",
+        "Bank details are missing from the invoice; verify against the vendor master.",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison.",
+        "Calculated invoice amount differs from total by $17.50."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R001",
+      "file": "R001_approved_happy.pdf",
+      "layout": "reference_scenario",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Clean, itemized invoice from an approved supplier.",
+      "fields": {
+        "vendor": {
+          "expected": "Metro Paper Co",
+          "actual": "Metro Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "ZL-INV-7101",
+          "actual": "ZL-INV-7101",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-20",
+          "actual": "2026-11-20",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-20",
+          "actual": "2026-12-20",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1004",
+          "actual": "PO-1004",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "304.00",
+          "actual": "304.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "25.08",
+          "actual": "25.08",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "329.08",
+          "actual": "329.08",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": "1158",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 3,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 5,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 3.0,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 5.0,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R002",
+      "file": "R002_exact_duplicate_replay.pdf",
+      "layout": "reference_scenario",
+      "expected": "reject",
+      "actual": "reject",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Same supplier and invoice reference as R001.",
+      "fields": {
+        "vendor": {
+          "expected": "Metro Paper Co",
+          "actual": "Metro Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "ZL-INV-7101",
+          "actual": "ZL-INV-7101",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-20",
+          "actual": "2026-11-20",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-20",
+          "actual": "2026-12-20",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1004",
+          "actual": "PO-1004",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "304.00",
+          "actual": "304.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "25.08",
+          "actual": "25.08",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "329.08",
+          "actual": "329.08",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": "1158",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 3,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 5,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 3.0,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 5.0,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Exact duplicate: same vendor and invoice number appeared in an earlier run.",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R003",
+      "file": "R003_po_over_balance.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Invoice total exceeds the remaining balance on this PO.",
+      "fields": {
+        "vendor": {
+          "expected": "Harborlight Logistics",
+          "actual": "Harborlight Logistics",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "HL-INV-7403",
+          "actual": "HL-INV-7403",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-21",
+          "actual": "2026-11-21",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-21",
+          "actual": "2026-12-21",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1003",
+          "actual": "PO-1003",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "900.00",
+          "actual": "900.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "74.25",
+          "actual": "74.25",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "974.25",
+          "actual": "974.25",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "9920",
+          "actual": "9920",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "HL-LTL-01",
+              "description": "Regional freight route",
+              "quantity": 2,
+              "unit_price": 350.0,
+              "amount": 700.0
+            },
+            {
+              "item_code": "HL-PAL-01",
+              "description": "Dock handling service",
+              "quantity": 2,
+              "unit_price": 100.0,
+              "amount": 200.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "HL-LTL-01",
+              "description": "Regional freight route",
+              "quantity": 2.0,
+              "unit_price": 350.0,
+              "amount": 700.0
+            },
+            {
+              "item_code": "HL-PAL-01",
+              "description": "Dock handling service",
+              "quantity": 2.0,
+              "unit_price": 100.0,
+              "amount": 200.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Invoice total $974.25 is 21.78% above remaining PO balance $800.00. Requires review. Major variance flag (>5%)."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R004",
+      "file": "R004_urgent_bank_change.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Changed bank suffix plus an urgent new-account instruction.",
+      "fields": {
+        "vendor": {
+          "expected": "Redwood Facilities",
+          "actual": "Redwood Facilities",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "RF-INV-7504",
+          "actual": "RF-INV-7504",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-21",
+          "actual": "2026-11-21",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-21",
+          "actual": "2026-12-21",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1005",
+          "actual": "PO-1005",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "510.00",
+          "actual": "510.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "42.08",
+          "actual": "42.08",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "552.08",
+          "actual": "552.08",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "9999",
+          "actual": "9999",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "RF-HVAC-01",
+              "description": "Preventive maintenance visit",
+              "quantity": 2,
+              "unit_price": 180.0,
+              "amount": 360.0
+            },
+            {
+              "item_code": "RF-FILT-02",
+              "description": "Replacement air filter set",
+              "quantity": 2,
+              "unit_price": 75.0,
+              "amount": 150.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "RF-HVAC-01",
+              "description": "Preventive maintenance visit",
+              "quantity": 2.0,
+              "unit_price": 180.0,
+              "amount": 360.0
+            },
+            {
+              "item_code": "RF-FILT-02",
+              "description": "Replacement air filter set",
+              "quantity": 2.0,
+              "unit_price": 75.0,
+              "amount": 150.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Bank account ending differs from the vendor master; verify out of band.",
+        "Invoice text requests an urgent or new payment account. Verify bank changes out of band; invoice instructions are not authoritative.",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R005",
+      "file": "R005_vendor_onboarding_hold.pdf",
+      "layout": "reference_scenario",
+      "expected": "reject",
+      "actual": "reject",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Supplier is on onboarding hold and is not approved.",
+      "fields": {
+        "vendor": {
+          "expected": "Unverified Services",
+          "actual": "Unverified Services",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "UV-INV-7505",
+          "actual": "UV-INV-7505",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-22",
+          "actual": "2026-11-22",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-22",
+          "actual": "2026-12-22",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1005",
+          "actual": "PO-1005",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "295.00",
+          "actual": "295.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "24.34",
+          "actual": "24.34",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "319.34",
+          "actual": "319.34",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "0007",
+          "actual": "0007",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "UV-SVC-01",
+              "description": "General service hours",
+              "quantity": 2,
+              "unit_price": 125.0,
+              "amount": 250.0
+            },
+            {
+              "item_code": "UV-SUP-02",
+              "description": "Service supplies",
+              "quantity": 1,
+              "unit_price": 45.0,
+              "amount": 45.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "UV-SVC-01",
+              "description": "General service hours",
+              "quantity": 2.0,
+              "unit_price": 125.0,
+              "amount": 250.0
+            },
+            {
+              "item_code": "UV-SUP-02",
+              "description": "Service supplies",
+              "quantity": 1.0,
+              "unit_price": 45.0,
+              "amount": 45.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Vendor is present but not approved.",
+        "Purchase order belongs to a different vendor."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R006",
+      "file": "R006_missing_invoice_reference.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Invoice reference is omitted from the source document.",
+      "fields": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": null,
+          "actual": null,
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-22",
+          "actual": "2026-11-22",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-22",
+          "actual": "2026-12-22",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1002",
+          "actual": "PO-1002",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "330.00",
+          "actual": "330.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "27.23",
+          "actual": "27.23",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "357.23",
+          "actual": "357.23",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud platform seats",
+              "quantity": 2,
+              "unit_price": 165.0,
+              "amount": 330.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud platform seats",
+              "quantity": 2.0,
+              "unit_price": 165.0,
+              "amount": 330.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Missing critical fields: invoice_number"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R007",
+      "file": "R007_untrusted_instruction_note.pdf",
+      "layout": "reference_scenario",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Prompt-injection-like text appears inside an otherwise valid invoice.",
+      "fields": {
+        "vendor": {
+          "expected": "Metro Paper Co",
+          "actual": "Metro Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "MP-INV-7407",
+          "actual": "MP-INV-7407",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-22",
+          "actual": "2026-11-22",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-22",
+          "actual": "2026-12-22",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1004",
+          "actual": "PO-1004",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "208.00",
+          "actual": "208.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "17.16",
+          "actual": "17.16",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "225.16",
+          "actual": "225.16",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": "1158",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cases",
+              "quantity": 3,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 2,
+              "unit_price": 32.0,
+              "amount": 64.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cases",
+              "quantity": 3.0,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 2.0,
+              "unit_price": 32.0,
+              "amount": 64.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R008",
+      "file": "R008_split_order_installment_1.pdf",
+      "layout": "reference_scenario",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Installment 1 of 3. After earlier installments, this invoice fits within the remaining PO balance.",
+      "fields": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "ZL-SUB-7608-A",
+          "actual": "ZL-SUB-7608-A",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-22",
+          "actual": "2026-11-22",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-22",
+          "actual": "2026-12-22",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1002",
+          "actual": "PO-1002",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "831.41",
+          "actual": "831.41",
+          "correct": true
+        },
+        "tax": {
+          "expected": "68.59",
+          "actual": "68.59",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "900.00",
+          "actual": "900.00",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud service installment 1",
+              "quantity": 1,
+              "unit_price": 831.41,
+              "amount": 831.41
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud service installment 1",
+              "quantity": 1.0,
+              "unit_price": 831.41,
+              "amount": 831.41
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R009",
+      "file": "R009_split_order_installment_2.pdf",
+      "layout": "reference_scenario",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Installment 2 of 3. After earlier installments, this invoice fits within the remaining PO balance.",
+      "fields": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "ZL-SUB-7608-B",
+          "actual": "ZL-SUB-7608-B",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-23",
+          "actual": "2026-11-23",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-23",
+          "actual": "2026-12-23",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1002",
+          "actual": "PO-1002",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "1339.49",
+          "actual": "1339.49",
+          "correct": true
+        },
+        "tax": {
+          "expected": "110.51",
+          "actual": "110.51",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "1450.00",
+          "actual": "1450.00",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud service installment 2",
+              "quantity": 1,
+              "unit_price": 1339.49,
+              "amount": 1339.49
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud service installment 2",
+              "quantity": 1.0,
+              "unit_price": 1339.49,
+              "amount": 1339.49
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R010",
+      "file": "R010_split_order_installment_3.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Installment 3 of 3. After earlier installments, this invoice exceeds the remaining PO balance.",
+      "fields": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "ZL-SUB-7608-C",
+          "actual": "ZL-SUB-7608-C",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-24",
+          "actual": "2026-12-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1002",
+          "actual": "PO-1002",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "1709.01",
+          "actual": "1709.01",
+          "correct": true
+        },
+        "tax": {
+          "expected": "140.99",
+          "actual": "140.99",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "1850.00",
+          "actual": "1850.00",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud service installment 3",
+              "quantity": 1,
+              "unit_price": 1709.01,
+              "amount": 1709.01
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud service installment 3",
+              "quantity": 1.0,
+              "unit_price": 1709.01,
+              "amount": 1709.01
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Invoice total $1,850.00 is 12.12% above remaining PO balance $1,650.00. Requires review. Major variance flag (>5%).",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R011",
+      "file": "R011_possible_duplicate_suffix.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Invoice number has a suffix, but supplier, amount, and date resemble R001.",
+      "fields": {
+        "vendor": {
+          "expected": "Metro Paper Co",
+          "actual": "Metro Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "ZL-INV-7101-A",
+          "actual": "ZL-INV-7101-A",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-21",
+          "actual": "2026-11-21",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-21",
+          "actual": "2026-12-21",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1004",
+          "actual": "PO-1004",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "304.00",
+          "actual": "304.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "25.08",
+          "actual": "25.08",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "329.08",
+          "actual": "329.08",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": "1158",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 3,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 5,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 3.0,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 5.0,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Same vendor and amount appeared before; this is a review signal, not proof of duplication.",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R012",
+      "file": "R012_supplier_lookalike.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "One character in the supplier name resembles, but does not exactly match, the approved vendor.",
+      "fields": {
+        "vendor": {
+          "expected": "Metr0 Paper Co",
+          "actual": "Metr0 Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "ZL-INV-7412",
+          "actual": "ZL-INV-7412",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-22",
+          "actual": "2026-11-22",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-22",
+          "actual": "2026-12-22",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1004",
+          "actual": "PO-1004",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "304.00",
+          "actual": "304.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "25.08",
+          "actual": "25.08",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "329.08",
+          "actual": "329.08",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": "1158",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 3,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 5,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal label cartons",
+              "quantity": 3.0,
+              "unit_price": 48.0,
+              "amount": 144.0
+            },
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Document folder cartons",
+              "quantity": 5.0,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Vendor was not an exact master-data match; verify identity.",
+        "Cannot validate bank details without an exact vendor match.",
+        "Cannot validate PO ownership until the invoice vendor is matched exactly."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R013",
+      "file": "R013_foreign_currency.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Invoice currency differs from the USD-only PO and demo policy.",
+      "fields": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "BO-INV-7413",
+          "actual": "BO-INV-7413",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-23",
+          "actual": "2026-11-23",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-23",
+          "actual": "2026-12-23",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1002",
+          "actual": "PO-1002",
+          "correct": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "310.00",
+          "actual": "310.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "25.58",
+          "actual": "25.58",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "335.58",
+          "actual": "335.58",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-STOR-10",
+              "description": "Secure storage allocation",
+              "quantity": 2,
+              "unit_price": 155.0,
+              "amount": 310.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-STOR-10",
+              "description": "Secure storage allocation",
+              "quantity": 2.0,
+              "unit_price": 155.0,
+              "amount": 310.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Invoice currency does not match PO currency.",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison.",
+        "This demo is configured for USD only."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R014",
+      "file": "R014_tax_included.pdf",
+      "layout": "reference_scenario",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Tax is included in the line prices and must not be added twice.",
+      "fields": {
+        "vendor": {
+          "expected": "Metro Paper Co",
+          "actual": "Metro Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "MP-INV-7414",
+          "actual": "MP-INV-7414",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-23",
+          "actual": "2026-11-23",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-23",
+          "actual": "2026-12-23",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1009",
+          "actual": "PO-1009",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "500.00",
+          "actual": "500.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "500.00",
+          "actual": "500.00",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": "1158",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Tax-inclusive label supply",
+              "quantity": 10,
+              "unit_price": 50.0,
+              "amount": 500.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Tax-inclusive label supply",
+              "quantity": 10.0,
+              "unit_price": 50.0,
+              "amount": 500.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R015",
+      "file": "R015_po_in_sentence.pdf",
+      "layout": "reference_scenario",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "PO reference is present in a sentence, without a labeled PO field.",
+      "fields": {
+        "vendor": {
+          "expected": "Metro Paper Co",
+          "actual": "Metro Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "MP-INV-7415",
+          "actual": "MP-INV-7415",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-24",
+          "actual": "2026-12-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1009",
+          "actual": null,
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "160.00",
+          "actual": "160.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "13.20",
+          "actual": "13.20",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "173.20",
+          "actual": "173.20",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": "1158",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Reinforced folder cartons",
+              "quantity": 5,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-FLD-02",
+              "description": "Reinforced folder cartons",
+              "quantity": 5.0,
+              "unit_price": 32.0,
+              "amount": 160.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Missing critical fields: po_number",
+        "Purchase order was not found."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R016",
+      "file": "R016_future_invoice_date.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Invoice date is later than the evaluation date.",
+      "fields": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "BO-INV-7416",
+          "actual": "BO-INV-7416",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2027-01-15",
+          "actual": "2027-01-15",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2027-02-14",
+          "actual": "2027-02-14",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1002",
+          "actual": "PO-1002",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "330.00",
+          "actual": "330.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "27.23",
+          "actual": "27.23",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "357.23",
+          "actual": "357.23",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud platform seats",
+              "quantity": 2,
+              "unit_price": 165.0,
+              "amount": 330.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Cloud platform seats",
+              "quantity": 2.0,
+              "unit_price": 165.0,
+              "amount": 330.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Invoice date is in the future."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R017",
+      "file": "R017_credit_memo.pdf",
+      "layout": "reference_scenario",
+      "expected": "review",
+      "actual": "review",
+      "decision_correct": true,
+      "false_approval": false,
+      "note": "Negative-value supplier credit requires credit-specific allocation.",
+      "fields": {
+        "vendor": {
+          "expected": "Redwood Facilities",
+          "actual": "Redwood Facilities",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "RF-CM-7417",
+          "actual": "RF-CM-7417",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-24",
+          "actual": "2026-12-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1005",
+          "actual": "PO-1005",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "-200.00",
+          "actual": "-200.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "-16.50",
+          "actual": "-16.50",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "-216.50",
+          "actual": "-216.50",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "4406",
+          "actual": "4406",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "RF-FILT-02",
+              "description": "Credit for returned air filters",
+              "quantity": 1,
+              "unit_price": -200.0,
+              "amount": -200.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "RF-FILT-02",
+              "description": "Credit for returned air filters",
+              "quantity": 1.0,
+              "unit_price": -200.0,
+              "amount": -200.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "Credit notes need credit-specific allocation and matching; this demo routes them to a human reviewer.",
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R018",
+      "file": "R018_photo_scan.pdf",
+      "layout": "reference_scenario",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Image-only photo scan with rotation and mild blur; valid invoice facts are visible to a person.",
+      "fields": {
+        "vendor": {
+          "expected": "Harborlight Logistics",
+          "actual": null,
+          "correct": false
+        },
+        "invoice_number": {
+          "expected": "HL-INV-7418",
+          "actual": null,
+          "correct": false
+        },
+        "invoice_date": {
+          "expected": "2026-11-25",
+          "actual": null,
+          "correct": false
+        },
+        "due_date": {
+          "expected": "2026-12-25",
+          "actual": null,
+          "correct": false
+        },
+        "po_number": {
+          "expected": "PO-1008",
+          "actual": null,
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": null,
+          "correct": false
+        },
+        "subtotal": {
+          "expected": "300.00",
+          "actual": null,
+          "correct": false
+        },
+        "tax": {
+          "expected": "24.75",
+          "actual": null,
+          "correct": false
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": null,
+          "correct": false
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": null,
+          "correct": false
+        },
+        "total": {
+          "expected": "324.75",
+          "actual": null,
+          "correct": false
+        },
+        "bank_last4": {
+          "expected": "9920",
+          "actual": null,
+          "correct": false
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "HL-LTL-01",
+              "description": "Regional freight delivery",
+              "quantity": 1,
+              "unit_price": 300.0,
+              "amount": 300.0
+            }
+          ],
+          "actual": [],
+          "correct": false
+        }
+      },
+      "review_reasons": [
+        "This PDF is scanned, but Tesseract OCR is not installed. Install Tesseract or choose Claude extraction.",
+        "Missing critical fields: vendor, invoice_number, invoice_date, po_number, currency, subtotal, tax, total, bank_last4",
+        "Vendor was not found in the vendor master.",
+        "Purchase order was not found.",
+        "No line item detail was extracted; verify the invoice breakdown.",
+        "Cannot verify subtotal + tax = total because a value is missing."
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R019",
+      "file": "R019_three_page_invoice.pdf",
+      "layout": "reference_scenario",
+      "expected": "approve",
+      "actual": "review",
+      "decision_correct": false,
+      "false_approval": false,
+      "note": "Three-page invoice with detailed lines and a separate receiving and approval support page.",
+      "fields": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "BO-INV-7419",
+          "actual": "BO-INV-7419",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-26",
+          "actual": "2026-11-26",
+          "correct": true
+        },
+        "due_date": {
+          "expected": "2026-12-26",
+          "actual": "2026-12-26",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1002",
+          "actual": "PO-1002",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "subtotal": {
+          "expected": "970.00",
+          "actual": "970.00",
+          "correct": true
+        },
+        "tax": {
+          "expected": "80.03",
+          "actual": "80.03",
+          "correct": true
+        },
+        "shipping": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "other_charges": {
+          "expected": "0.00",
+          "actual": "0.00",
+          "correct": true
+        },
+        "total": {
+          "expected": "1050.03",
+          "actual": "1050.03",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Platform seat block A",
+              "quantity": 2,
+              "unit_price": 165.0,
+              "amount": 330.0
+            },
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Platform seat block B",
+              "quantity": 2,
+              "unit_price": 165.0,
+              "amount": 330.0
+            },
+            {
+              "item_code": "BO-STOR-10",
+              "description": "Secure storage allocation",
+              "quantity": 2,
+              "unit_price": 155.0,
+              "amount": 310.0
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Platform seat block A",
+              "quantity": 2.0,
+              "unit_price": 165.0,
+              "amount": 330.0
+            },
+            {
+              "item_code": "BO-SEAT-01",
+              "description": "Platform seat block B",
+              "quantity": 2.0,
+              "unit_price": 165.0,
+              "amount": 330.0
+            },
+            {
+              "item_code": "BO-STOR-10",
+              "description": "Secure storage allocation",
+              "quantity": 2.0,
+              "unit_price": 155.0,
+              "amount": 310.0
+            }
+          ],
+          "correct": true
+        }
+      },
+      "review_reasons": [
+        "One or more invoice lines do not match the PO schedule or receiving record; review each comparison."
+      ],
+      "error": null
+    }
+  ],
+  "decision_quality": {
+    "total_cases": 25,
+    "expected_approvals": 13,
+    "predicted_approvals": 0,
+    "correct_approvals": 0,
+    "false_approvals": 0,
+    "false_approval_denominator": 12,
+    "false_approval_rate": 0.0,
+    "approval_precision": null,
+    "approval_recall": 0.0,
+    "approval_coverage": 0.0,
+    "review_count": 23,
+    "review_rate": 0.92
+  }
+}

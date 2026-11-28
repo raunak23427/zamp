@@ -1,0 +1,27 @@
+INVOICE
+Supplier Name: Blue Oak Technology
+Document Reference: SUP-073
+Issued On: 2026-11-25
+Purchase Order Ref: PO-1007
+Settlement Currency: USD
+Vendor Address: 85 Cloud Avenue, Denver, CO 80202
+Vendor Tax ID: 84-5017732
+Accounts Payable Contact: billing@blueoak.example
+Due Date: 2026-12-24
+Payment Terms: NET 30
+Bill To: Zamp Labs, Inc.
+Bill To Address: 180 Market Street, San Francisco, CA 94105
+Ship To: Oakland Receiving, 2400 Harbor Way
+Service Period: 2026-11-01 through 2026-11-30
+Order Reference: Cost center OPS-410; site and receiving reference OPS-RCV-2026-11
+Packing Slip / Service Ticket: OPS-RCV-2026-11
+Line Item: BO-TRN-01 | Secure cloud development course seats | 2 | 120.00 | 240.00
+Line Item: BO-LAB-01 | Hands-on lab environment access | 2 | 30.00 | 60.00
+Net Amount: 300.00
+GST: 24.75
+Tax Rate: 8.25%
+Amount Due: 324.75
+Remittance Account Ending: 7301
+Remit To: Supplier remittance address on approved vendor record
+Payment Method: ACH only to verified vendor master
+Fully supported cloud training invoice with service period.

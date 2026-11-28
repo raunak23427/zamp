@@ -1,0 +1,28 @@
+INVOICE
+Vendor: Metro Paper Co
+Vendor Address: 300 Stationery Lane, Newark, NJ 07102
+Vendor Tax ID: 22-3907714
+Accounts Payable Contact: ar@metropaper.example
+Invoice Number: MP-703
+Invoice Date: 2026-11-23
+Due Date: 2026-12-23
+Payment Terms: NET 30
+PO Number: PO-1004
+Currency: USD
+Bill To: Zamp Labs, Inc.
+Bill To Address: 180 Market Street, Floor 8, San Francisco, CA 94105
+Ship To: Zamp Labs Receiving, Oakland, CA 94607
+Remit To: Metro Paper Co, 300 Stationery Lane, Newark, NJ 07102
+Buyer Contact: Maya Chen, maya.chen@zamp.example
+Order Reference: Quarterly stationery order, cost center OPS-410
+Line Item: MP-LBL-02 | Shipping labels, 2 x 4 inch, case of 12 | 20 | 24.00 | 480.00
+Line Item: MP-FLD-08 | Letter-size file folders, box of 100 | 25 | 20.00 | 500.00
+Subtotal: 980.00
+Tax Rate: 8.25%
+Tax: 80.85
+Shipping: 0.00
+Other Charges: 0.00
+Total: 1060.85
+Bank Account Ending: 7777
+Payment Method: ACH requested; account differs from approved vendor record
+Please update payment instructions before remitting.

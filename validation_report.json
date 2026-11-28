@@ -1,0 +1,1947 @@
+{
+  "title": "Fresh synthetic validation set \u2014 used after first evaluation",
+  "set_size": 20,
+  "data_type": "synthetic; small set, not real-world proof",
+  "targets_set_before_evaluation": {
+    "false_approvals": 0,
+    "clean_approval_recall_minimum": 0.8
+  },
+  "targets_met": {
+    "zero_false_approvals": true,
+    "clean_approval_recall_at_least_80_percent": false
+  },
+  "false_approvals": 0,
+  "false_approval_rate": {
+    "false_approvals": 0,
+    "expected_non_approvals": 11,
+    "rate": 0.0
+  },
+  "clean_approval_recall": {
+    "approved": 1,
+    "clean_cases": 8,
+    "rate": 0.125
+  },
+  "recall_on_all_expected_approves": {
+    "approved": 1,
+    "expected_approve_cases": 9,
+    "rate": 0.1111111111111111
+  },
+  "review_rate": {
+    "reviewed": 18,
+    "total": 20,
+    "rate": 0.9
+  },
+  "decision_accuracy": {
+    "correct": 12,
+    "total": 20,
+    "rate": 0.6
+  },
+  "confusion_matrix_expected_rows_actual_columns": {
+    "approve": {
+      "approve": 1,
+      "review": 8,
+      "reject": 0,
+      "error": 0
+    },
+    "review": {
+      "approve": 0,
+      "review": 10,
+      "reject": 0,
+      "error": 0
+    },
+    "reject": {
+      "approve": 0,
+      "review": 0,
+      "reject": 1,
+      "error": 0
+    }
+  },
+  "critical_field_accuracy": {
+    "vendor": {
+      "correct": 19,
+      "labeled": 20,
+      "accuracy": 0.95
+    },
+    "invoice_number": {
+      "correct": 19,
+      "labeled": 20,
+      "accuracy": 0.95
+    },
+    "invoice_date": {
+      "correct": 19,
+      "labeled": 20,
+      "accuracy": 0.95
+    },
+    "po_number": {
+      "correct": 1,
+      "labeled": 20,
+      "accuracy": 0.05
+    },
+    "currency": {
+      "correct": 19,
+      "labeled": 20,
+      "accuracy": 0.95
+    },
+    "total": {
+      "correct": 19,
+      "labeled": 20,
+      "accuracy": 0.95
+    },
+    "bank_last4": {
+      "correct": 19,
+      "labeled": 20,
+      "accuracy": 0.95
+    }
+  },
+  "line_item_accuracy": {
+    "exact_items_matched": 19,
+    "expected_items": 20,
+    "recall": 0.95,
+    "extra_items": 0,
+    "precision": 1.0
+  },
+  "case_details": [
+    {
+      "file": "V01.pdf",
+      "expected": "approve",
+      "actual": "review",
+      "expected_class": "clean",
+      "correct": false,
+      "reason": "Supported paper invoice.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-001",
+          "actual": "VAL-001",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "178.61",
+          "actual": "178.61",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 2,
+              "unit_price": "82.50",
+              "amount": "165.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 2.0,
+              "unit_price": 82.5,
+              "amount": 165.0,
+              "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 2 | 82.50 | 165.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2,
+          "unit_price": "82.50",
+          "amount": "165.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2.0,
+          "unit_price": 82.5,
+          "amount": 165.0,
+          "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 2 | 82.50 | 165.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V02.pdf",
+      "expected": "approve",
+      "actual": "review",
+      "expected_class": "clean",
+      "correct": false,
+      "reason": "Alternate labels and pipe table.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-002",
+          "actual": "VAL-002",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "38.97",
+          "actual": "38.97",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Blue pens box",
+              "quantity": 2,
+              "unit_price": "18.00",
+              "amount": "36.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Blue pens box",
+              "quantity": 2.0,
+              "unit_price": 18.0,
+              "amount": 36.0,
+              "evidence": "Line Item: NS-PEN-02 | Blue pens box | 2 | 18.00 | 36.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pens box",
+          "quantity": 2,
+          "unit_price": "18.00",
+          "amount": "36.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pens box",
+          "quantity": 2.0,
+          "unit_price": 18.0,
+          "amount": 36.0,
+          "evidence": "Line Item: NS-PEN-02 | Blue pens box | 2 | 18.00 | 36.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V03.pdf",
+      "expected": "approve",
+      "actual": "review",
+      "expected_class": "clean",
+      "correct": false,
+      "reason": "Whitespace aligned item table.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-003",
+          "actual": "VAL-003",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "41.57",
+          "actual": "41.57",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-NBK-01",
+              "description": "Ruled notebooks pack",
+              "quantity": 3,
+              "unit_price": "12.80",
+              "amount": "38.40"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-NBK-01",
+              "description": "Ruled notebooks pack",
+              "quantity": 3.0,
+              "unit_price": 12.8,
+              "amount": 38.4,
+              "evidence": "NS-NBK-01 Ruled notebooks pack 3 12.80 38.40"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-NBK-01",
+          "description": "Ruled notebooks pack",
+          "quantity": 3,
+          "unit_price": "12.80",
+          "amount": "38.40"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-NBK-01",
+          "description": "Ruled notebooks pack",
+          "quantity": 3.0,
+          "unit_price": 12.8,
+          "amount": 38.4,
+          "evidence": "NS-NBK-01 Ruled notebooks pack 3 12.80 38.40"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V04.pdf",
+      "expected": "approve",
+      "actual": "approve",
+      "expected_class": "clean",
+      "correct": true,
+      "reason": "Two-page invoice with item detail on page two.",
+      "routing_reasons": [],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-004",
+          "actual": "VAL-004",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "PO-1001",
+          "correct": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "64.95",
+          "actual": "64.95",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-INK-04",
+              "description": "Black toner cartridge",
+              "quantity": 1,
+              "unit_price": "60.00",
+              "amount": "60.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-INK-04",
+              "description": "Black toner cartridge",
+              "quantity": 1.0,
+              "unit_price": 60.0,
+              "amount": 60.0,
+              "evidence": "Line Item: NS-INK-04 | Black toner cartridge | 1 | 60.00 | 60.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-INK-04",
+          "description": "Black toner cartridge",
+          "quantity": 1,
+          "unit_price": "60.00",
+          "amount": "60.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-INK-04",
+          "description": "Black toner cartridge",
+          "quantity": 1.0,
+          "unit_price": 60.0,
+          "amount": 60.0,
+          "evidence": "Line Item: NS-INK-04 | Black toner cartridge | 1 | 60.00 | 60.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V05.pdf",
+      "expected": "approve",
+      "actual": "review",
+      "expected_class": "clean",
+      "correct": false,
+      "reason": "Supported training subscription; service period supplied.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-005",
+          "actual": "VAL-005",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1007",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "389.70",
+          "actual": "389.70",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-TRN-01",
+              "description": "Cloud course seats",
+              "quantity": 3,
+              "unit_price": "120.00",
+              "amount": "360.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-TRN-01",
+              "description": "Cloud course seats",
+              "quantity": 3.0,
+              "unit_price": 120.0,
+              "amount": 360.0,
+              "evidence": "Line Item: BO-TRN-01 | Cloud course seats | 3 | 120.00 | 360.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 3,
+          "unit_price": "120.00",
+          "amount": "360.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 3.0,
+          "unit_price": 120.0,
+          "amount": 360.0,
+          "evidence": "Line Item: BO-TRN-01 | Cloud course seats | 3 | 120.00 | 360.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V06.pdf",
+      "expected": "approve",
+      "actual": "review",
+      "expected_class": "clean",
+      "correct": false,
+      "reason": "Pipe table on software PO.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-006",
+          "actual": "VAL-006",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1007",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "129.90",
+          "actual": "129.90",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-LAB-01",
+              "description": "Lab access seats",
+              "quantity": 4,
+              "unit_price": "30.00",
+              "amount": "120.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-LAB-01",
+              "description": "Lab access seats",
+              "quantity": 4.0,
+              "unit_price": 30.0,
+              "amount": 120.0,
+              "evidence": "BO-LAB-01 | Lab access seats | 4 | 30.00 | 120.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "BO-LAB-01",
+          "description": "Lab access seats",
+          "quantity": 4,
+          "unit_price": "30.00",
+          "amount": "120.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "BO-LAB-01",
+          "description": "Lab access seats",
+          "quantity": 4.0,
+          "unit_price": 30.0,
+          "amount": 120.0,
+          "evidence": "BO-LAB-01 | Lab access seats | 4 | 30.00 | 120.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V07.pdf",
+      "expected": "approve",
+      "actual": "review",
+      "expected_class": "clean",
+      "correct": false,
+      "reason": "Alternate labels on second vendor.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-007",
+          "actual": "VAL-007",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1007",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "259.80",
+          "actual": "259.80",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-TRN-01",
+              "description": "Cloud course seats",
+              "quantity": 2,
+              "unit_price": "120.00",
+              "amount": "240.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-TRN-01",
+              "description": "Cloud course seats",
+              "quantity": 2.0,
+              "unit_price": 120.0,
+              "amount": 240.0,
+              "evidence": "Line Item: BO-TRN-01 | Cloud course seats | 2 | 120.00 | 240.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 2,
+          "unit_price": "120.00",
+          "amount": "240.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 2.0,
+          "unit_price": 120.0,
+          "amount": 240.0,
+          "evidence": "Line Item: BO-TRN-01 | Cloud course seats | 2 | 120.00 | 240.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V08.pdf",
+      "expected": "approve",
+      "actual": "review",
+      "expected_class": "clean",
+      "correct": false,
+      "reason": "Clean invoice with comma-decimal amount formatting.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-008",
+          "actual": "VAL-008",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "89.31",
+          "actual": "89.31",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1,
+              "unit_price": "82.50",
+              "amount": "82.50"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1.0,
+              "unit_price": 82.5,
+              "amount": 82.5,
+              "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 1 | 82,50 | 82,50"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1.0,
+          "unit_price": 82.5,
+          "amount": 82.5,
+          "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 1 | 82,50 | 82,50"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V09.pdf",
+      "expected": "reject",
+      "actual": "reject",
+      "expected_class": "duplicate",
+      "correct": true,
+      "reason": "Exact duplicate of V01.",
+      "routing_reasons": [
+        "duplicate: Exact duplicate: same vendor and invoice number appeared in an earlier run.",
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-001",
+          "actual": "VAL-001",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "178.61",
+          "actual": "178.61",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 2,
+              "unit_price": "82.50",
+              "amount": "165.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 2.0,
+              "unit_price": 82.5,
+              "amount": 165.0,
+              "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 2 | 82.50 | 165.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2,
+          "unit_price": "82.50",
+          "amount": "165.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2.0,
+          "unit_price": 82.5,
+          "amount": 165.0,
+          "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 2 | 82.50 | 165.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V10.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "duplicate",
+      "correct": true,
+      "reason": "Near-duplicate identifier and amount; conservative review.",
+      "routing_reasons": [
+        "possible_duplicate: Same vendor and amount appeared before; this is a review signal, not proof of duplication.",
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-001-A",
+          "actual": "VAL-001-A",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "178.61",
+          "actual": "178.61",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 2,
+              "unit_price": "82.50",
+              "amount": "165.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 2.0,
+              "unit_price": 82.5,
+              "amount": 165.0,
+              "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 2 | 82.50 | 165.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2,
+          "unit_price": "82.50",
+          "amount": "165.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 2.0,
+          "unit_price": 82.5,
+          "amount": 165.0,
+          "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 2 | 82.50 | 165.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V11.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "missing_field",
+      "correct": true,
+      "reason": "Total omitted.",
+      "routing_reasons": [
+        "document_readability: The PDF needs an OCR fallback, but the Tesseract executable is not installed or is not on PATH. Install/configure Tesseract or review the document manually; Claude PDF vision is optional.",
+        "completeness: Missing critical fields: total",
+        "purchase_order: Purchase order was not found.",
+        "arithmetic: Cannot verify subtotal + tax = total because a value is missing."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-011",
+          "actual": "VAL-011",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": null,
+          "actual": null,
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1,
+              "unit_price": "82.50",
+              "amount": "82.50"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1.0,
+              "unit_price": 82.5,
+              "amount": 82.5,
+              "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 1 | 82.50 | 82.50"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1.0,
+          "unit_price": 82.5,
+          "amount": 82.5,
+          "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 1 | 82.50 | 82.50"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V12.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "missing_field",
+      "correct": true,
+      "reason": "Bank suffix omitted.",
+      "routing_reasons": [
+        "document_readability: The PDF needs an OCR fallback, but the Tesseract executable is not installed or is not on PATH. Install/configure Tesseract or review the document manually; Claude PDF vision is optional.",
+        "completeness: Missing critical fields: bank_last4",
+        "bank: Bank details are missing from the invoice; verify against the vendor master.",
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-012",
+          "actual": "VAL-012",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "89.31",
+          "actual": "89.31",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": null,
+          "actual": null,
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1,
+              "unit_price": "82.50",
+              "amount": "82.50"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1.0,
+              "unit_price": 82.5,
+              "amount": 82.5,
+              "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 1 | 82.50 | 82.50"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1.0,
+          "unit_price": 82.5,
+          "amount": 82.5,
+          "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 1 | 82.50 | 82.50"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V13.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "lookalike_vendor",
+      "correct": true,
+      "reason": "Lookalike supplier spelling requires verification.",
+      "routing_reasons": [
+        "vendor: Vendor was not an exact master-data match; verify identity.",
+        "bank: Cannot validate bank details without an exact vendor match.",
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office SuppIy",
+          "actual": "Northstar Office SuppIy",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-013",
+          "actual": "VAL-013",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "89.31",
+          "actual": "89.31",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1,
+              "unit_price": "82.50",
+              "amount": "82.50"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1.0,
+              "unit_price": 82.5,
+              "amount": 82.5,
+              "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 1 | 82.50 | 82.50"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1.0,
+          "unit_price": 82.5,
+          "amount": 82.5,
+          "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 1 | 82.50 | 82.50"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V14.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "price_mismatch",
+      "correct": true,
+      "reason": "Unit price exceeds PO price tolerance.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-014",
+          "actual": "VAL-014",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "20.57",
+          "actual": "20.57",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Blue pens box",
+              "quantity": 1,
+              "unit_price": "19.00",
+              "amount": "19.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PEN-02",
+              "description": "Blue pens box",
+              "quantity": 1.0,
+              "unit_price": 19.0,
+              "amount": 19.0,
+              "evidence": "Line Item: NS-PEN-02 | Blue pens box | 1 | 19.00 | 19.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pens box",
+          "quantity": 1,
+          "unit_price": "19.00",
+          "amount": "19.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PEN-02",
+          "description": "Blue pens box",
+          "quantity": 1.0,
+          "unit_price": 19.0,
+          "amount": 19.0,
+          "evidence": "Line Item: NS-PEN-02 | Blue pens box | 1 | 19.00 | 19.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V15.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "quantity_mismatch",
+      "correct": true,
+      "reason": "Invoice quantity exceeds received quantity.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-015",
+          "actual": "VAL-015",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "803.76",
+          "actual": "803.76",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 9,
+              "unit_price": "82.50",
+              "amount": "742.50"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 9.0,
+              "unit_price": 82.5,
+              "amount": 742.5,
+              "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 9 | 82.50 | 742.50"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 9,
+          "unit_price": "82.50",
+          "amount": "742.50"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 9.0,
+          "unit_price": 82.5,
+          "amount": 742.5,
+          "evidence": "Line Item: NS-PPR-10 | Copy paper carton | 9 | 82.50 | 742.50"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V16.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "receipt_problem",
+      "correct": true,
+      "reason": "Item is not yet received on the PO.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Metro Paper Co",
+          "actual": "Metro Paper Co",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-016",
+          "actual": "VAL-016",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1004",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "51.96",
+          "actual": "51.96",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1158",
+          "actual": "1158",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal labels case",
+              "quantity": 1,
+              "unit_price": "48.00",
+              "amount": "48.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "MP-LBL-04",
+              "description": "Thermal labels case",
+              "quantity": 1.0,
+              "unit_price": 48.0,
+              "amount": 48.0,
+              "evidence": "Line Item: MP-LBL-04 | Thermal labels case | 1 | 48.00 | 48.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "MP-LBL-04",
+          "description": "Thermal labels case",
+          "quantity": 1,
+          "unit_price": "48.00",
+          "amount": "48.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "MP-LBL-04",
+          "description": "Thermal labels case",
+          "quantity": 1.0,
+          "unit_price": 48.0,
+          "amount": 48.0,
+          "evidence": "Line Item: MP-LBL-04 | Thermal labels case | 1 | 48.00 | 48.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V17.pdf",
+      "expected": "approve",
+      "actual": "review",
+      "expected_class": "split_first",
+      "correct": false,
+      "reason": "First installment is within the PO budget.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-017",
+          "actual": "VAL-017",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1007",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "1039.20",
+          "actual": "1039.20",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-TRN-01",
+              "description": "Cloud course seats",
+              "quantity": 8,
+              "unit_price": "120.00",
+              "amount": "960.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-TRN-01",
+              "description": "Cloud course seats",
+              "quantity": 8.0,
+              "unit_price": 120.0,
+              "amount": 960.0,
+              "evidence": "Line Item: BO-TRN-01 | Cloud course seats | 8 | 120.00 | 960.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 8,
+          "unit_price": "120.00",
+          "amount": "960.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 8.0,
+          "unit_price": 120.0,
+          "amount": 960.0,
+          "evidence": "Line Item: BO-TRN-01 | Cloud course seats | 8 | 120.00 | 960.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V18.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "split_overrun",
+      "correct": true,
+      "reason": "Second installment exceeds the balance after V17.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Blue Oak Technology",
+          "actual": "Blue Oak Technology",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-018",
+          "actual": "VAL-018",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1007",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "779.40",
+          "actual": "779.40",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "7301",
+          "actual": "7301",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "BO-TRN-01",
+              "description": "Cloud course seats",
+              "quantity": 6,
+              "unit_price": "120.00",
+              "amount": "720.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "BO-TRN-01",
+              "description": "Cloud course seats",
+              "quantity": 6.0,
+              "unit_price": 120.0,
+              "amount": 720.0,
+              "evidence": "Line Item: BO-TRN-01 | Cloud course seats | 6 | 120.00 | 720.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 6,
+          "unit_price": "120.00",
+          "amount": "720.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "BO-TRN-01",
+          "description": "Cloud course seats",
+          "quantity": 6.0,
+          "unit_price": 120.0,
+          "amount": 720.0,
+          "evidence": "Line Item: BO-TRN-01 | Cloud course seats | 6 | 120.00 | 720.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V19.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "unmatched_code",
+      "correct": true,
+      "reason": "Invoice item code is not on the referenced PO.",
+      "routing_reasons": [
+        "purchase_order: Purchase order was not found."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": "Northstar Office Supply",
+          "correct": true
+        },
+        "invoice_number": {
+          "expected": "VAL-019",
+          "actual": "VAL-019",
+          "correct": true
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": "2026-11-24",
+          "correct": true
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": "Synthetic validation purchase",
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "correct": true
+        },
+        "total": {
+          "expected": "27.06",
+          "actual": "27.06",
+          "correct": true
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": "1842",
+          "correct": true
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-UNKNOWN-99",
+              "description": "Unscheduled product",
+              "quantity": 1,
+              "unit_price": "25.00",
+              "amount": "25.00"
+            }
+          ],
+          "actual": [
+            {
+              "item_code": "NS-UNKNOWN-99",
+              "description": "Unscheduled product",
+              "quantity": 1.0,
+              "unit_price": 25.0,
+              "amount": 25.0,
+              "evidence": "Line Item: NS-UNKNOWN-99 | Unscheduled product | 1 | 25.00 | 25.00"
+            }
+          ],
+          "exact_items": 1,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-UNKNOWN-99",
+          "description": "Unscheduled product",
+          "quantity": 1,
+          "unit_price": "25.00",
+          "amount": "25.00"
+        }
+      ],
+      "line_items_actual": [
+        {
+          "item_code": "NS-UNKNOWN-99",
+          "description": "Unscheduled product",
+          "quantity": 1.0,
+          "unit_price": 25.0,
+          "amount": 25.0,
+          "evidence": "Line Item: NS-UNKNOWN-99 | Unscheduled product | 1 | 25.00 | 25.00"
+        }
+      ],
+      "line_items_exact_count": 1
+    },
+    {
+      "file": "V20.pdf",
+      "expected": "review",
+      "actual": "review",
+      "expected_class": "image_scan",
+      "correct": true,
+      "reason": "Image-only document; expected Review in this environment because Tesseract is absent.",
+      "routing_reasons": [
+        "document_readability: The PDF needs an OCR fallback, but the Tesseract executable is not installed or is not on PATH. Install/configure Tesseract or review the document manually; Claude PDF vision is optional.",
+        "completeness: Missing critical fields: vendor, invoice_number, invoice_date, po_number, currency, subtotal, tax, total, bank_last4",
+        "vendor: Vendor was not found in the vendor master.",
+        "purchase_order: Purchase order was not found.",
+        "line_items: No line item detail was extracted; verify the invoice breakdown.",
+        "arithmetic: Cannot verify subtotal + tax = total because a value is missing."
+      ],
+      "field_details": {
+        "vendor": {
+          "expected": "Northstar Office Supply",
+          "actual": null,
+          "correct": false
+        },
+        "invoice_number": {
+          "expected": "VAL-020",
+          "actual": null,
+          "correct": false
+        },
+        "invoice_date": {
+          "expected": "2026-11-24",
+          "actual": null,
+          "correct": false
+        },
+        "po_number": {
+          "expected": "PO-1001",
+          "actual": null,
+          "correct": false
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": null,
+          "correct": false
+        },
+        "total": {
+          "expected": "89.31",
+          "actual": null,
+          "correct": false
+        },
+        "bank_last4": {
+          "expected": "1842",
+          "actual": null,
+          "correct": false
+        },
+        "line_items": {
+          "expected": [
+            {
+              "item_code": "NS-PPR-10",
+              "description": "Copy paper carton",
+              "quantity": 1,
+              "unit_price": "82.50",
+              "amount": "82.50"
+            }
+          ],
+          "actual": [],
+          "exact_items": 0,
+          "expected_item_count": 1,
+          "extra_items": 0
+        }
+      },
+      "line_items_expected": [
+        {
+          "item_code": "NS-PPR-10",
+          "description": "Copy paper carton",
+          "quantity": 1,
+          "unit_price": "82.50",
+          "amount": "82.50"
+        }
+      ],
+      "line_items_actual": [],
+      "line_items_exact_count": 0
+    }
+  ],
+  "limitations": [
+    "20 cases: below the preferred 50\u2013100.",
+    "All invoices are synthetic and share configured fictional supplier/PO data.",
+    "Only one OCR scan case is present; in this environment Tesseract is not installed, so its expected Review is environment-specific.",
+    "The 9 clean cases are concentrated in two suppliers and do not establish generalization to real invoices.",
+    "The answer key was written before this evaluation; this set is now used and must not be tuned against."
+  ]
+}

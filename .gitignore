@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.py[cod]
+ap_copilot.db
+.streamlit/secrets.toml
+.env

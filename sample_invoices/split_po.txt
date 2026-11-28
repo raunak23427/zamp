@@ -1,0 +1,28 @@
+INVOICE
+Vendor: Blue Oak Technology
+Vendor Address: 85 Cloud Avenue, Suite 500, Denver, CO 80202
+Vendor Tax ID: 84-5017732
+Accounts Payable Contact: billing@blueoak.example
+Invoice Number: BO-882
+Invoice Date: 2026-11-22
+Due Date: 2026-12-22
+Payment Terms: NET 30
+PO Number: PO-1002
+Currency: USD
+Bill To: Zamp Labs, Inc.
+Bill To Address: 180 Market Street, Floor 8, San Francisco, CA 94105
+Service Period: 2026-11-01 through 2026-11-30
+Remit To: Blue Oak Technology, 85 Cloud Avenue, Denver, CO 80202
+Buyer Contact: Daniel Rivera, daniel.rivera@zamp.example
+Order Reference: Cloud migration phase 2, cost center ENG-220
+Line Item: BO-SEAT-01 | Enterprise platform user seats, November | 10 | 165.00 | 1650.00
+Line Item: BO-STOR-10 | Secure storage, 10 TB monthly allocation | 2 | 141.67 | 283.34
+Subtotal: 1933.34
+Tax Rate: 8.25%
+Tax: 159.50
+Shipping: 0.00
+Other Charges: 0.00
+Total: 2092.84
+Bank Account Ending: 7301
+Payment Method: ACH on approved vendor record
+Installment 2 of 3. The opening $1,000 PO balance has not been allocated to item quantities in the source records; a reviewer must reconcile that baseline before approval.

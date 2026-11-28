@@ -1,0 +1,28 @@
+INVOICE
+Vendor: Harborlight Logistics
+Vendor Address: 610 Portside Road, Long Beach, CA 90802
+Vendor Tax ID: 95-7701842
+Accounts Payable Contact: invoices@harborlight.example
+Invoice Number: HL-410
+Invoice Date: 2026-11-22
+Due Date: 2026-12-22
+Payment Terms: NET 30
+PO Number: PO-1003
+Currency: USD
+Bill To: Zamp Labs, Inc.
+Bill To Address: 180 Market Street, Floor 8, San Francisco, CA 94105
+Ship From: Long Beach Distribution Center
+Ship To: Zamp Labs Receiving, Oakland, CA
+Remit To: Harborlight Logistics, Lockbox 22201, Los Angeles, CA 90074
+Buyer Contact: Priya Shah, priya.shah@zamp.example
+Order Reference: November regional freight, cost center OPS-510
+Line Item: HL-FRT-04 | Regional pallet freight, four loads | 4 | 225.00 | 900.00
+Subtotal: 900.00
+Tax Rate: 8.25%
+Tax: 74.25
+Fuel Surcharge: 0.00
+Other Charges: 0.00
+Total: 974.25
+Bank Account Ending: 9920
+Payment Method: ACH on approved vendor record
+Freight charges apply to deliveries dated 2026-11-18 through 2026-11-20.

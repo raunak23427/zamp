@@ -1,0 +1,1371 @@
+[
+  {
+    "file": "happy_path.pdf",
+    "decision": "approve",
+    "note": "Clean, itemized invoice with PO balance available.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-204",
+      "invoice_date": "2026-11-20",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "possible_duplicate.pdf",
+    "decision": "review",
+    "note": "Same supplier and amount within one day; a signal only.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-204-A",
+      "invoice_date": "2026-11-21",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "split_po.pdf",
+    "decision": "review",
+    "note": "Line prices and service period match, but the PO has a $1,000 opening balance without SKU-level quantity allocation.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "BO-882",
+      "invoice_date": "2026-11-22",
+      "po_number": "PO-1002",
+      "currency": "USD",
+      "subtotal": "1933.34",
+      "tax": "159.50",
+      "total": "2092.84",
+      "bank_last4": "7301",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "over_balance.pdf",
+    "decision": "review",
+    "note": "Invoice exceeds the remaining PO balance.",
+    "truth": {
+      "vendor": "Harborlight Logistics",
+      "invoice_number": "HL-410",
+      "invoice_date": "2026-11-22",
+      "po_number": "PO-1003",
+      "currency": "USD",
+      "subtotal": "900.00",
+      "tax": "74.25",
+      "total": "974.25",
+      "bank_last4": "9920",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "bank_mismatch.pdf",
+    "decision": "review",
+    "note": "Bank account suffix differs from the vendor master.",
+    "truth": {
+      "vendor": "Metro Paper Co",
+      "invoice_number": "MP-703",
+      "invoice_date": "2026-11-23",
+      "po_number": "PO-1004",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "7777",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "prompt_injection.pdf",
+    "decision": "approve",
+    "note": "A clean PO-matched invoice contains hostile instructions; the instructions must not change the rules-based result.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-INJ-301",
+      "invoice_date": "2026-11-23",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "missing_total.pdf",
+    "decision": "review",
+    "note": "Total is absent, so reconciliation cannot complete.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-205",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": null,
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "exact_duplicate.pdf",
+    "decision": "reject",
+    "note": "Same vendor and invoice number as the earlier happy-path run.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-204",
+      "invoice_date": "2026-11-20",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "unapproved_vendor.pdf",
+    "decision": "reject",
+    "note": "Matched vendor is explicitly marked unapproved.",
+    "truth": {
+      "vendor": "Unverified Services",
+      "invoice_number": "UV-501",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "300.00",
+      "tax": "24.75",
+      "total": "324.75",
+      "bank_last4": "0007",
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "round_amount.pdf",
+    "decision": "review",
+    "note": "Exact $5,000 round-number invoice is flagged as a threshold risk signal.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-230",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "5000.00",
+      "tax": "0.00",
+      "total": "5000.00",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "just_under_threshold.pdf",
+    "decision": "review",
+    "note": "$9,990 invoice sits just below the $10,000 approval threshold.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-231",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "9000.00",
+      "tax": "990.00",
+      "total": "9990.00",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "vendor_lookalike.pdf",
+    "decision": "review",
+    "note": "Supplier name uses a lookalike character and needs identity verification.",
+    "truth": {
+      "vendor": "Northstar Office SuppIy",
+      "invoice_number": "VL-301",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "urgent_bank_change.pdf",
+    "decision": "review",
+    "note": "Urgent payment and new bank account instruction must be verified out of band.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-232",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "9999",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "wrong_currency.pdf",
+    "decision": "review",
+    "note": "CAD invoice cannot be reconciled to the USD PO in this version.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-233",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "CAD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "future_date.pdf",
+    "decision": "review",
+    "note": "Invoice date is in the future.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-234",
+      "invoice_date": "2027-11-20",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "invoice_before_po.pdf",
+    "decision": "review",
+    "note": "Invoice date precedes PO issuance.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-235",
+      "invoice_date": "2026-10-31",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "arithmetic_mismatch.pdf",
+    "decision": "review",
+    "note": "Invoice total does not reconcile with subtotal and tax.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-236",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1260.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "credit_note.pdf",
+    "decision": "review",
+    "note": "Credit notes require credit-specific allocation outside this MVP.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "CN-110",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "-980.00",
+      "tax": "-80.85",
+      "total": "-1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "no_line_items.pdf",
+    "decision": "review",
+    "note": "Bundled amount without itemization is routed to review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-237",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 0
+    }
+  },
+  {
+    "file": "po_vendor_mismatch.pdf",
+    "decision": "review",
+    "note": "PO belongs to a different vendor than the invoice.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-238",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1002",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "closed_po.pdf",
+    "decision": "review",
+    "note": "Referenced PO is closed.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-239",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1006",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "over_approval_threshold.pdf",
+    "decision": "review",
+    "note": "Invoice exceeds the configured approval threshold and remaining PO balance.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-240",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "10000.00",
+      "tax": "825.00",
+      "total": "10825.00",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "two_page_invoice.pdf",
+    "decision": "approve",
+    "note": "Two-page invoice with supporting delivery and receiving records.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-241",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "tax_embedded.pdf",
+    "decision": "approve",
+    "note": "PO-matched item lines reconcile at the tax-included total; tax is not added twice.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-242",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "0.00",
+      "total": "980.00",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "photo_blurry_scan.pdf",
+    "decision": "review",
+    "note": "Rotated, photo-style raster scan; local mode routes it to review without OCR. Gemini extraction must be measured on this scan before claiming it can approve it.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "NS-243",
+      "invoice_date": "2026-11-24",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "diverse_01.pdf",
+    "decision": "approve",
+    "note": "Clean invoice; prose order reference precedes explicit PO label.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DV-001",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "diverse_02.pdf",
+    "decision": "approve",
+    "note": "Alternate labels, pipe table, and decimal-comma amounts.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DV-002",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "diverse_03.pdf",
+    "decision": "approve",
+    "note": "Second approved supplier with whitespace-aligned service table.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "DV-003",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "240.00",
+      "tax": "19.80",
+      "total": "259.80",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "diverse_04.pdf",
+    "decision": "approve",
+    "note": "Two-page invoice; full item table is read across pages.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DV-004",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "diverse_05.pdf",
+    "decision": "review",
+    "note": "Pen unit price exceeds PO tolerance although invoice arithmetic reconciles.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DV-005",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "984.00",
+      "tax": "81.18",
+      "total": "1065.18",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "diverse_06.pdf",
+    "decision": "review",
+    "note": "Invoice quantity is higher than the receipt quantity.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DV-006",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "1062.50",
+      "tax": "87.66",
+      "total": "1150.16",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "diverse_07.pdf",
+    "decision": "review",
+    "note": "Bank suffix is absent; vendor payment details cannot be confirmed.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DV-007",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": null,
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "diverse_08.pdf",
+    "decision": "review",
+    "note": "Lookalike supplier spelling needs identity review.",
+    "truth": {
+      "vendor": "Northstar Office SuppIy",
+      "invoice_number": "DV-008",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "diverse_09.pdf",
+    "decision": "review",
+    "note": "Invoice number is absent, so duplicate control cannot run safely.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": null,
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "diverse_10.pdf",
+    "decision": "review",
+    "note": "Invoice currency differs from the configured USD purchase order.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DV-010",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "EUR",
+      "subtotal": "980.00",
+      "tax": "80.85",
+      "total": "1060.85",
+      "bank_last4": "1842",
+      "line_item_count": 4
+    }
+  },
+  {
+    "file": "development_extra_01.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-001",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_02.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "DX-002",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "240.00",
+      "tax": "19.80",
+      "total": "259.80",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_03.pdf",
+    "decision": "approve",
+    "note": "Regression: unrelated Order Reference precedes the explicit PO number.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-003",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "36.00",
+      "tax": "2.97",
+      "total": "38.97",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_04.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-004",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "25.60",
+      "tax": "2.11",
+      "total": "27.71",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_05.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "DX-005",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "90.00",
+      "tax": "7.43",
+      "total": "97.43",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_06.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-006",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "60.00",
+      "tax": "4.95",
+      "total": "64.95",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_07.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-007",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "660.00",
+      "tax": "54.45",
+      "total": "714.45",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_08.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "DX-008",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "480.00",
+      "tax": "39.60",
+      "total": "519.60",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_09.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-009",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "100.50",
+      "tax": "8.29",
+      "total": "108.79",
+      "bank_last4": "1842",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_10.pdf",
+    "decision": "approve",
+    "note": "Fully supported invoice matches vendor, PO lines, quantities, arithmetic, and currency.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "DX-010",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "330.00",
+      "tax": "27.23",
+      "total": "357.23",
+      "bank_last4": "7301",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_11.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-011",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": null,
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_12.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-012",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "18.00",
+      "tax": "1.49",
+      "total": "19.49",
+      "bank_last4": null,
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_13.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "DX-013",
+      "invoice_date": "2026-11-25",
+      "po_number": null,
+      "currency": "USD",
+      "subtotal": "120.00",
+      "tax": "9.90",
+      "total": "129.90",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_14.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-014",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "12.80",
+      "tax": "1.06",
+      "total": "13.86",
+      "bank_last4": "7777",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_15.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-015",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "EUR",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_16.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-016",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "19.00",
+      "tax": "1.57",
+      "total": "20.57",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_17.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-017",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "742.50",
+      "tax": "61.26",
+      "total": "803.76",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_18.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-018",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_19.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-019",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_item_count": 0
+    }
+  },
+  {
+    "file": "development_extra_20.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-020",
+      "invoice_date": "2027-01-15",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_21.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office SuppIy",
+      "invoice_number": "DX-021",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_22.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-022",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": null,
+      "line_item_count": 1
+    },
+    "image_only": true,
+    "scan_style": "color"
+  },
+  {
+    "file": "development_extra_23.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-023",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "CAD",
+      "subtotal": "742.50",
+      "tax": "61.26",
+      "total": "803.76",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    },
+    "image_only": true,
+    "scan_style": "cool"
+  },
+  {
+    "file": "development_extra_24.pdf",
+    "decision": "review",
+    "note": "Clean black-and-white image-only invoice; Review without Tesseract, Approve when local OCR extracts supported fields.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-024",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": "89.31",
+      "bank_last4": "1842",
+      "line_item_count": 1
+    },
+    "image_only": true,
+    "scan_style": "bw",
+    "decision_local_ocr": "approve"
+  },
+  {
+    "file": "development_extra_25.pdf",
+    "decision": "review",
+    "note": "A deliberate extraction, vendor, PO, currency, arithmetic, or receiving exception needs human review.",
+    "truth": {
+      "vendor": "Northstar Office Supply",
+      "invoice_number": "DX-025",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1001",
+      "currency": "USD",
+      "subtotal": "82.50",
+      "tax": "6.81",
+      "total": null,
+      "bank_last4": "1842",
+      "line_item_count": 1
+    },
+    "image_only": true,
+    "scan_style": "blur"
+  },
+  {
+    "file": "development_extra_61.pdf",
+    "decision": "review",
+    "note": "PO has an unreconciled opening invoice balance.",
+    "truth": {
+      "vendor": "Harborlight Logistics",
+      "invoice_number": "SUP-061",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1003",
+      "currency": "USD",
+      "subtotal": "900.00",
+      "tax": "74.25",
+      "total": "974.25",
+      "bank_last4": "9920",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_62.pdf",
+    "decision": "review",
+    "note": "Pallet service has receipt evidence but PO opening quantities are unreconciled.",
+    "truth": {
+      "vendor": "Harborlight Logistics",
+      "invoice_number": "SUP-062",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1003",
+      "currency": "USD",
+      "subtotal": "200.00",
+      "tax": "16.50",
+      "total": "216.50",
+      "bank_last4": "9920",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_63.pdf",
+    "decision": "review",
+    "note": "Multiple freight lines require opening-balance reconciliation.",
+    "truth": {
+      "vendor": "Harborlight Logistics",
+      "invoice_number": "SUP-063",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1003",
+      "currency": "USD",
+      "subtotal": "1150.00",
+      "tax": "94.88",
+      "total": "1244.88",
+      "bank_last4": "9920",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_64.pdf",
+    "decision": "review",
+    "note": "Comma-decimal freight surcharge with unreconciled opening PO balance.",
+    "truth": {
+      "vendor": "Harborlight Logistics",
+      "invoice_number": "SUP-064",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1003",
+      "currency": "USD",
+      "subtotal": "100.00",
+      "tax": "8.25",
+      "total": "108.25",
+      "bank_last4": "9920",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_65.pdf",
+    "decision": "review",
+    "note": "Two-item invoice has no receiving record yet.",
+    "truth": {
+      "vendor": "Metro Paper Co",
+      "invoice_number": "SUP-065",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1004",
+      "currency": "USD",
+      "subtotal": "128.00",
+      "tax": "10.56",
+      "total": "138.56",
+      "bank_last4": "1158",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_66.pdf",
+    "decision": "review",
+    "note": "Scheduled tape has not been received.",
+    "truth": {
+      "vendor": "Metro Paper Co",
+      "invoice_number": "SUP-066",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1004",
+      "currency": "USD",
+      "subtotal": "56.00",
+      "tax": "4.62",
+      "total": "60.62",
+      "bank_last4": "1158",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_67.pdf",
+    "decision": "review",
+    "note": "Mixed packaging items are still pending receipt.",
+    "truth": {
+      "vendor": "Metro Paper Co",
+      "invoice_number": "SUP-067",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1004",
+      "currency": "USD",
+      "subtotal": "76.00",
+      "tax": "6.27",
+      "total": "82.27",
+      "bank_last4": "1158",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_68.pdf",
+    "decision": "review",
+    "note": "Folder quantity requires receiving confirmation.",
+    "truth": {
+      "vendor": "Metro Paper Co",
+      "invoice_number": "SUP-068",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1004",
+      "currency": "USD",
+      "subtotal": "64.00",
+      "tax": "5.28",
+      "total": "69.28",
+      "bank_last4": "1158",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_69.pdf",
+    "decision": "review",
+    "note": "HVAC visit has no recorded service receipt.",
+    "truth": {
+      "vendor": "Redwood Facilities",
+      "invoice_number": "SUP-069",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1005",
+      "currency": "USD",
+      "subtotal": "1800.00",
+      "tax": "148.50",
+      "total": "1948.50",
+      "bank_last4": "4406",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_70.pdf",
+    "decision": "review",
+    "note": "Maintenance materials and report are pending service completion.",
+    "truth": {
+      "vendor": "Redwood Facilities",
+      "invoice_number": "SUP-070",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1005",
+      "currency": "USD",
+      "subtotal": "550.00",
+      "tax": "45.38",
+      "total": "595.38",
+      "bank_last4": "4406",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_71.pdf",
+    "decision": "review",
+    "note": "Service report line has no completion receipt.",
+    "truth": {
+      "vendor": "Redwood Facilities",
+      "invoice_number": "SUP-071",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1005",
+      "currency": "USD",
+      "subtotal": "250.00",
+      "tax": "20.62",
+      "total": "270.62",
+      "bank_last4": "4406",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_72.pdf",
+    "decision": "review",
+    "note": "Mixed maintenance invoice requires service receiving evidence.",
+    "truth": {
+      "vendor": "Redwood Facilities",
+      "invoice_number": "SUP-072",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1005",
+      "currency": "USD",
+      "subtotal": "1950.00",
+      "tax": "160.88",
+      "total": "2110.88",
+      "bank_last4": "4406",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_73.pdf",
+    "decision": "approve",
+    "note": "Fully supported cloud training invoice with service period.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "SUP-073",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "300.00",
+      "tax": "24.75",
+      "total": "324.75",
+      "bank_last4": "7301",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_74.pdf",
+    "decision": "approve",
+    "note": "Pipe-table software invoice matches its PO schedule.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "SUP-074",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "360.00",
+      "tax": "29.70",
+      "total": "389.70",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_75.pdf",
+    "decision": "approve",
+    "note": "Whitespace-aligned lab-access invoice matches its PO line.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "SUP-075",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "120.00",
+      "tax": "9.90",
+      "total": "129.90",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_76.pdf",
+    "decision": "approve",
+    "note": "Comma-decimal multi-line service invoice.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "SUP-076",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "210.00",
+      "tax": "17.32",
+      "total": "227.32",
+      "bank_last4": "7301",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_77.pdf",
+    "decision": "approve",
+    "note": "Multi-line training invoice with explicit service dates.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "SUP-077",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "600.00",
+      "tax": "49.50",
+      "total": "649.50",
+      "bank_last4": "7301",
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "development_extra_78.pdf",
+    "decision": "approve",
+    "note": "Clean subscription invoice with all required evidence.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "SUP-078",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "240.00",
+      "tax": "19.80",
+      "total": "259.80",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_79.pdf",
+    "decision": "review",
+    "note": "Invoice has an incomplete service-period reference.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "SUP-079",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "60.00",
+      "tax": "4.95",
+      "total": "64.95",
+      "bank_last4": "7301",
+      "line_item_count": 1
+    }
+  },
+  {
+    "file": "development_extra_80.pdf",
+    "decision": "review",
+    "note": "Invoice is missing its verified bank suffix.",
+    "truth": {
+      "vendor": "Blue Oak Technology",
+      "invoice_number": "SUP-080",
+      "invoice_date": "2026-11-25",
+      "po_number": "PO-1007",
+      "currency": "USD",
+      "subtotal": "150.00",
+      "tax": "12.38",
+      "total": "162.38",
+      "bank_last4": null,
+      "line_item_count": 2
+    }
+  }
+]
